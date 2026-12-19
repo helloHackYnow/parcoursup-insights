@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CapSup — tableau de bord bilingue pour explorer les CPGE scientifiques et les écoles d’ingénieurs.">
+  <meta name="theme-color" content="#14263d">
+  <title>CapSup — Parcoursup Insights</title>
+  <style>
+    :root{--ink:#14263d;--muted:#607084;--paper:#f4f6f2;--card:#fff;--line:#dce3df;--teal:#0f766e;--teal-soft:#dff2ed;--blue:#2563eb;--blue-soft:#e7effe;--violet:#7c3aed;--violet-soft:#f0e9fd;--orange:#c65d21;--orange-soft:#fff0e6;--red:#b42318;--shadow:0 14px 40px rgba(20,38,61,.07);--radius:20px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}button,input,select{font:inherit}button,a,input,select{outline-offset:4px}:focus-visible{outline:3px solid #e58a4e}button{cursor:pointer}a{color:inherit}[hidden]{display:none!important}.skip-link{position:fixed;left:16px;top:-80px;z-index:100;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px}.skip-link:focus{top:12px}.container{width:min(1240px,calc(100% - 40px));margin-inline:auto}.site-header{position:sticky;top:0;z-index:30;border-bottom:1px solid rgba(220,227,223,.9);background:rgba(244,246,242,.92);backdrop-filter:blur(16px)}.header-inner{min-height:76px;display:flex;align-items:center;gap:28px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:850;font-size:1.35rem;letter-spacing:-.05em;white-space:nowrap}.brand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--ink);color:#fff}.brand-mark svg{width:23px;height:23px}.brand-dot{color:var(--teal)}.main-nav{display:flex;gap:4px;margin-right:auto}.nav-button{border:0;background:transparent;color:var(--muted);padding:9px 13px;border-radius:10px;font-weight:650;font-size:.92rem}.nav-button:hover,.nav-button.active{background:#fff;color:var(--ink)}.nav-button.active{box-shadow:0 2px 10px rgba(20,38,61,.06)}.header-actions{display:flex;align-items:center;gap:10px}.language-switch{display:flex;padding:3px;background:#e7ebe7;border-radius:10px}.language-button{border:0;background:transparent;color:var(--muted);border-radius:7px;padding:5px 9px;font-size:.76rem;font-weight:800}.language-button.active{background:#fff;color:var(--ink);box-shadow:0 1px 5px rgba(20,38,61,.1)}.button{border:1px solid transparent;border-radius:11px;padding:10px 15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:750;font-size:.9rem;line-height:1.25;transition:transform .16s,box-shadow .16s,background .16s}.button:hover{transform:translateY(-1px)}.button-primary{background:var(--ink);color:#fff;box-shadow:0 6px 16px rgba(20,38,61,.16)}.button-primary:hover{background:#203b5a}.button-secondary{background:#fff;border-color:var(--line);color:var(--ink)}.button-secondary:hover{border-color:#a8b7b0;box-shadow:0 5px 16px rgba(20,38,61,.06)}.button-ghost{background:transparent;color:var(--muted);padding-inline:10px}.button-ghost:hover{background:#edf1ed;color:var(--ink)}.button-small{padding:8px 11px;font-size:.8rem;border-radius:9px}.button svg{width:17px;height:17px;flex:none}.hero{position:relative;overflow:hidden;padding:72px 0 40px}.hero:before{content:"";position:absolute;width:520px;height:520px;right:-170px;top:-250px;border-radius:50%;background:radial-gradient(circle,rgba(15,118,110,.13),transparent 68%);pointer-events:none}.hero-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.55fr);gap:64px;align-items:center;position:relative}.eyebrow{display:flex;align-items:center;gap:9px;text-transform:uppercase;letter-spacing:.13em;font-size:.72rem;font-weight:850;color:var(--teal);margin:0 0 16px}.eyebrow:before{content:"";width:24px;height:2px;background:var(--teal)}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(2.5rem,5.4vw,4.8rem);line-height:1.02;letter-spacing:-.058em;max-width:820px;margin-bottom:24px;font-weight:820}h1 em{font-style:normal;color:var(--teal)}.hero-lead{font-size:1.08rem;color:var(--muted);max-width:690px;margin-bottom:28px}.hero-actions{display:flex;flex-wrap:wrap;gap:10px}.hero-card{background:var(--ink);color:#fff;border-radius:26px;padding:28px;box-shadow:0 24px 60px rgba(20,38,61,.2);transform:rotate(1.5deg)}.hero-card-label{color:#a9c7c1;text-transform:uppercase;letter-spacing:.12em;font-size:.67rem;font-weight:800;margin-bottom:22px}.path-step{display:grid;grid-template-columns:34px 1fr;gap:12px;position:relative;padding-bottom:22px}.path-step:last-child{padding-bottom:0}.path-step:not(:last-child):after{content:"";position:absolute;left:16px;top:34px;bottom:0;width:1px;background:#3b5068}.step-number{width:34px;height:34px;border:1px solid #496078;border-radius:50%;display:grid;place-items:center;font-size:.75rem;color:#b9d8d2;z-index:1;background:var(--ink)}.path-step strong{display:block;font-size:.94rem;margin-bottom:2px}.path-step span{color:#aebdcb;font-size:.8rem}.demo-notice{display:flex;gap:13px;align-items:flex-start;background:var(--orange-soft);border:1px solid #f0d4c1;color:#74401f;padding:15px 18px;border-radius:14px;margin:10px 0 26px;font-size:.87rem}.demo-notice svg{width:20px;height:20px;flex:none;margin-top:2px}.demo-notice strong{display:block;margin-bottom:2px}.demo-notice p{margin:0}.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px}.stat-card{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:16px;padding:19px 21px}.stat-value{display:block;font-size:1.8rem;line-height:1.1;font-weight:820;letter-spacing:-.04em}.stat-label{display:block;color:var(--muted);font-size:.78rem;margin-top:6px}.view{animation:fade-in .25s ease}@keyframes fade-in{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.filters{padding:20px;margin-bottom:22px;display:grid;grid-template-columns:minmax(220px,1.6fr) repeat(3,minmax(150px,1fr)) auto;gap:12px;align-items:end;box-shadow:none}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field label,.field-label{font-size:.72rem;font-weight:800;color:var(--muted);letter-spacing:.02em}.input,.select{width:100%;border:1px solid var(--line);background:#fbfcfa;color:var(--ink);border-radius:10px;padding:10px 11px;min-height:42px}.input::placeholder{color:#8a97a5}.input:hover,.select:hover{border-color:#b7c4bd}.search-wrap{position:relative}.search-wrap svg{position:absolute;left:12px;bottom:13px;width:17px;height:17px;color:var(--muted);pointer-events:none}.search-wrap .input{padding-left:37px}.charts-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(340px,1fr);gap:22px;margin-bottom:30px}.chart-panel{padding:23px;min-width:0;box-shadow:none}.panel-heading{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:14px}.panel-heading h2,.panel-heading h3{font-size:1rem;margin:0 0 4px;letter-spacing:-.02em}.panel-heading p{font-size:.78rem;color:var(--muted);margin:0}.chart-wrap{width:100%;overflow:hidden}.chart-wrap svg{display:block;width:100%;height:auto;min-height:260px}.axis-line{stroke:#cfd8d3;stroke-width:1}.grid-line{stroke:#e8ede9;stroke-width:1}.axis-text{fill:#718096;font-size:11px;font-family:inherit}.axis-title{fill:#607084;font-size:11px;font-weight:700;font-family:inherit}.chart-point{cursor:pointer;outline:none}.chart-point circle{stroke:#fff;stroke-width:2;opacity:.88;transition:opacity .15s,stroke-width .15s}.chart-point:hover circle,.chart-point:focus circle{opacity:1;stroke:var(--ink);stroke-width:3}.chart-point text{fill:var(--ink);font-size:10px;font-weight:750;font-family:inherit;pointer-events:none}.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:4px;color:var(--muted);font-size:.7rem}.legend-item{display:inline-flex;align-items:center;gap:6px}.legend-dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}.bar-label{fill:var(--ink);font-size:11px;font-family:inherit}.bar-value{fill:var(--ink);font-size:11px;font-weight:800;font-family:inherit}.chart-empty{display:grid;place-items:center;min-height:260px;color:var(--muted);font-size:.9rem;text-align:center;padding:30px}.results-section{padding-bottom:70px}.results-header{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:16px}.results-header h2{font-size:1.45rem;letter-spacing:-.035em;margin:0 0 3px}.results-header p{margin:0;color:var(--muted);font-size:.85rem}.results-actions{display:flex;gap:8px}.program-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.program-card{--accent:var(--teal);background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;min-width:0;position:relative;overflow:hidden;transition:transform .17s,box-shadow .17s,border-color .17s}.program-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent)}.program-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#c5d0ca}.program-card.selected{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 18%,transparent)}.card-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:14px}.badges{display:flex;flex-wrap:wrap;gap:6px}.badge{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:4px 8px;background:#eef2ee;color:#526274;font-size:.66rem;font-weight:800;line-height:1.35}.badge-accent{background:color-mix(in srgb,var(--accent) 11%,white);color:var(--accent)}.badge-warning{background:var(--orange-soft);color:#8b4a20}.badge-success{background:var(--teal-soft);color:var(--teal)}.card-index{color:#98a4af;font-size:.7rem;font-weight:700}.program-card h3{font-size:1.18rem;line-height:1.25;letter-spacing:-.025em;margin:0 0 5px}.school-name{font-size:.86rem;font-weight:650;margin:0 0 3px}.location{font-size:.76rem;color:var(--muted);margin:0 0 18px}.card-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 0;border-top:1px solid #edf0ed;border-bottom:1px solid #edf0ed;margin-bottom:14px}.metric{min-width:0}.metric-value{display:block;font-size:1.02rem;font-weight:820;letter-spacing:-.025em;white-space:nowrap}.metric-label{display:block;color:var(--muted);font-size:.65rem;line-height:1.35;margin-top:3px}.card-meta{display:grid;gap:7px;font-size:.75rem;margin-bottom:17px}.meta-row{display:flex;justify-content:space-between;gap:12px}.meta-row span:first-child{color:var(--muted)}.meta-row span:last-child{text-align:right;font-weight:650}.card-actions{display:flex;gap:8px;margin-top:auto}.card-actions .button:first-child{flex:1}.compare-active{background:var(--teal-soft);border-color:#b8ded5;color:var(--teal)}.empty-state{padding:54px 24px;text-align:center;background:#fff;border:1px dashed #c8d3cc;border-radius:18px;color:var(--muted)}.empty-state svg{width:38px;height:38px;color:#8fa199;margin-bottom:12px}.empty-state h3{color:var(--ink);margin-bottom:7px}.empty-state p{max-width:520px;margin:0 auto 18px;font-size:.88rem}.shortlist-dock{position:fixed;z-index:25;left:50%;bottom:18px;transform:translateX(-50%);width:min(760px,calc(100% - 28px));background:var(--ink);color:#fff;border:1px solid #3a4f66;border-radius:16px;box-shadow:0 18px 50px rgba(20,38,61,.28);padding:11px 12px 11px 17px;display:flex;align-items:center;gap:14px}.shortlist-copy{min-width:0;flex:1}.shortlist-copy strong{display:block;font-size:.8rem}.shortlist-chips{display:flex;gap:5px;overflow:hidden;margin-top:3px}.shortlist-chip{font-size:.66rem;color:#bfd0dc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}.shortlist-chip:not(:last-child):after{content:" ·";color:#6f8498}.view-heading{padding:42px 0 24px;max-width:800px}.view-heading h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.08;letter-spacing:-.05em;margin-bottom:13px}.view-heading p{color:var(--muted);margin:0}.compare-toolbar{display:flex;gap:9px;margin-bottom:18px;flex-wrap:wrap}.compare-panel{overflow:auto;margin-bottom:70px;box-shadow:none}.compare-table{border-collapse:collapse;width:100%;min-width:760px;font-size:.83rem}.compare-table th,.compare-table td{padding:15px 17px;border-bottom:1px solid #e8ede9;text-align:left;vertical-align:top}.compare-table tbody th{width:190px;background:#fafbf9;color:var(--muted);font-size:.73rem;font-weight:750}.compare-table thead th{background:var(--ink);color:#fff;min-width:210px;vertical-align:bottom}.compare-table thead th:first-child{background:#fafbf9;color:var(--muted);min-width:190px}.compare-program{display:block;font-size:1rem;line-height:1.3;margin-bottom:4px}.compare-school{display:block;color:#bdcbd6;font-size:.72rem;font-weight:500}.compare-table tr:last-child th,.compare-table tr:last-child td{border-bottom:0}.methodology{padding-bottom:70px}.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}.method-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:22px}.method-card .step-number{background:var(--teal-soft);border-color:#c4e3db;color:var(--teal);margin-bottom:16px;font-weight:800}.method-card h3{font-size:1rem;margin-bottom:8px}.method-card p{font-size:.82rem;color:var(--muted);margin:0}.method-detail{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;margin-bottom:24px}.method-panel{padding:25px;box-shadow:none}.method-panel h3{font-size:1.15rem;margin-bottom:12px}.method-panel p,.method-panel li{font-size:.85rem;color:var(--muted)}.method-panel ul{padding-left:19px;margin-bottom:0}.method-panel li+li{margin-top:9px}.formula{display:block;background:var(--ink);color:#e6f4f0;border-radius:12px;padding:17px;margin:16px 0;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.8rem;overflow-wrap:anywhere}.example{background:#f3f7f3;border-radius:12px;padding:15px;font-size:.82rem;color:var(--ink)}.source-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}.source-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;text-decoration:none;transition:border-color .15s,transform .15s}.source-card:hover{border-color:#9eb5aa;transform:translateY(-2px)}.source-type{font-size:.64rem;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);font-weight:850;margin-bottom:7px}.source-card strong{font-size:.9rem;margin-bottom:5px}.source-card span{font-size:.75rem;color:var(--muted);flex:1}.source-link{font-size:.72rem;font-weight:800;color:var(--teal);margin-top:12px}.data-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}.site-footer{border-top:1px solid var(--line);padding:25px 0 90px;color:var(--muted);font-size:.75rem}.footer-inner{display:flex;justify-content:space-between;gap:24px}.footer-inner p{margin:0;max-width:760px}.offline-label{white-space:nowrap;color:var(--teal);font-weight:750}dialog{width:min(880px,calc(100% - 28px));max-height:min(88vh,900px);padding:0;border:0;border-radius:22px;background:#fff;color:var(--ink);box-shadow:0 30px 100px rgba(20,38,61,.3);overflow:auto}dialog::backdrop{background:rgba(10,24,39,.62);backdrop-filter:blur(4px)}.dialog-header{position:sticky;top:0;z-index:3;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}.dialog-header h2{font-size:1rem;margin:0}.icon-button{width:36px;height:36px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;display:grid;place-items:center;flex:none}.icon-button:hover{background:#f0f3ef}.icon-button svg{width:18px;height:18px}.dialog-body{padding:25px}.detail-hero{--accent:var(--teal);border-left:4px solid var(--accent);padding-left:17px;margin-bottom:22px}.detail-hero h3{font-size:1.7rem;line-height:1.15;letter-spacing:-.04em;margin:9px 0 5px}.detail-hero p{margin:0;color:var(--muted);font-size:.88rem}.detail-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.detail-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}.detail-stat{background:#f5f7f4;border-radius:12px;padding:14px}.detail-stat strong{display:block;font-size:1.2rem;letter-spacing:-.03em}.detail-stat span{font-size:.67rem;color:var(--muted)}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}.detail-section{border:1px solid var(--line);border-radius:15px;padding:19px;min-width:0}.detail-section h4{font-size:.9rem;margin:0 0 13px}.detail-section p{font-size:.75rem;color:var(--muted)}.funnel-row{display:grid;grid-template-columns:82px 1fr 55px;gap:9px;align-items:center;margin:12px 0;font-size:.7rem}.funnel-track{height:9px;background:#edf1ed;border-radius:99px;overflow:hidden}.funnel-bar{height:100%;border-radius:99px;background:var(--teal)}.funnel-row:nth-child(3) .funnel-bar{background:var(--blue)}.funnel-row:nth-child(4) .funnel-bar{background:var(--violet)}.funnel-value{text-align:right;font-weight:800}.bac-big{display:flex;align-items:baseline;gap:7px;margin:4px 0 8px}.bac-big strong{font-size:2.25rem;line-height:1;letter-spacing:-.05em}.bac-big span{color:var(--muted);font-size:.8rem}.mention-stack{display:flex;height:13px;border-radius:99px;overflow:hidden;background:#edf1ed;margin:17px 0 12px}.mention-stack span{height:100%}.mention-legend{display:grid;grid-template-columns:1fr 1fr;gap:7px;font-size:.67rem;color:var(--muted)}.mention-legend span{display:flex;align-items:center;gap:5px}.mention-dot{width:8px;height:8px;border-radius:2px;flex:none}.detail-note{font-size:.7rem!important;margin:12px 0 0}.outcome-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}.outcome-item{border:1px solid var(--line);border-radius:12px;padding:13px}.outcome-item strong{display:block;font-size:1rem}.outcome-item span{font-size:.65rem;color:var(--muted)}.tag-list{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}.source-list{display:grid;gap:8px}.source-list-item{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#f5f7f4;border-radius:10px;padding:10px 12px;font-size:.75rem}.source-list-item a{color:var(--teal);font-weight:800;text-decoration:none}.import-intro{color:var(--muted);font-size:.85rem;margin-bottom:18px}.import-tabs{display:flex;gap:5px;background:#edf1ed;padding:4px;border-radius:11px;margin-bottom:20px}.import-tab{flex:1;border:0;background:transparent;border-radius:8px;padding:9px;color:var(--muted);font-weight:750;font-size:.8rem}.import-tab.active{background:#fff;color:var(--ink);box-shadow:0 2px 7px rgba(20,38,61,.08)}.import-panel{display:grid;gap:14px}.import-panel .button{justify-self:start}.help-text{font-size:.73rem;color:var(--muted);margin:0}.form-status{padding:11px 13px;border-radius:10px;font-size:.78rem;overflow-wrap:anywhere}.form-status.error{background:#fff0ee;color:var(--red)}.form-status.success{background:var(--teal-soft);color:var(--teal)}.privacy-note{display:flex;gap:8px;align-items:flex-start;background:#f3f6f3;border-radius:10px;padding:12px;font-size:.72rem;color:var(--muted);margin-top:18px}.privacy-note svg{width:16px;height:16px;flex:none;margin-top:2px}.toast{position:fixed;z-index:80;left:50%;bottom:96px;transform:translateX(-50%);max-width:min(560px,calc(100% - 30px));background:var(--ink);color:#fff;border-radius:11px;padding:11px 16px;box-shadow:0 12px 35px rgba(20,38,61,.25);font-size:.8rem;text-align:center;animation:fade-in .2s ease}.muted{color:var(--muted)}.nowrap{white-space:nowrap}
+    @media(max-width:1050px){.main-nav{display:none}.header-actions{margin-left:auto}.hero-grid{gap:30px}.filters{grid-template-columns:1.5fr 1fr 1fr}.filters .field:nth-child(4){grid-column:1/2}.filters .button{justify-self:start}.program-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.charts-grid{grid-template-columns:1fr}.source-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:760px){.container{width:min(100% - 26px,1240px)}.header-inner{min-height:66px;gap:10px}.brand{font-size:1.15rem}.brand-mark{width:32px;height:32px}.header-actions{gap:6px}.header-actions .button{width:38px;height:38px;padding:0}.header-actions .button span{display:none}.language-button{padding:5px 7px}.hero{padding:45px 0 28px}.hero-grid{grid-template-columns:1fr}.hero-card{display:none}h1{font-size:clamp(2.45rem,12vw,4rem)}.hero-lead{font-size:.98rem}.stats-grid{grid-template-columns:1fr 1fr}.filters{grid-template-columns:1fr 1fr;padding:16px}.filters .field:first-child{grid-column:1/-1}.filters .field:nth-child(4){grid-column:auto}.filters .button{width:100%}.program-grid{grid-template-columns:1fr}.method-grid,.method-detail{grid-template-columns:1fr}.detail-stats,.outcome-grid{grid-template-columns:1fr 1fr}.detail-grid{grid-template-columns:1fr}.footer-inner{display:block}.offline-label{display:block;margin-top:10px}.results-header{align-items:flex-start;flex-direction:column}.shortlist-dock{gap:8px;padding-left:12px}.shortlist-chip{max-width:90px}.view-heading{padding-top:30px}}
+    @media(max-width:480px){.filters{grid-template-columns:1fr}.filters .field:first-child{grid-column:auto}.source-grid{grid-template-columns:1fr}.card-metrics{gap:4px}.metric-value{font-size:.93rem}.dialog-body{padding:18px}.detail-hero h3{font-size:1.4rem}.shortlist-copy strong{font-size:.72rem}.shortlist-dock .button{font-size:.75rem;padding:9px}.demo-notice{font-size:.8rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.program-card:hover,.button:hover,.source-card:hover{transform:none}}
+    @media print{body{background:#fff}.site-header,.hero,.demo-notice,.stats-grid,.filters,.charts-grid,.results-section,.shortlist-dock,.compare-toolbar,.site-footer,.toast,.card-actions,.compare-remove{display:none!important}.container{width:100%}.view-heading{padding:0 0 15px}.compare-panel{border:0;overflow:visible}.compare-table{min-width:0;font-size:10px}.compare-table th,.compare-table td{padding:8px}.compare-table thead th{background:#fff;color:#000;border-bottom:2px solid #000}.compare-school{color:#444}.methodology{display:none}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Aller au contenu</a>
+  <header class="site-header"><div class="container header-inner">
+    <a class="brand" href="#" data-action="home" aria-label="CapSup home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 17 9 12l3 3 7-8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 7h5v5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>cap<span class="brand-dot">sup</span>.</span></a>
+    <nav class="main-nav" aria-label="Main navigation" data-i18n-aria="nav.label"><button class="nav-button active" data-action="view" data-view="explore" data-i18n="nav.explore">Explorer</button><button class="nav-button" data-action="view" data-view="compare" data-i18n="nav.compare">Comparer</button><button class="nav-button" data-action="view" data-view="methodology" data-i18n="nav.methodology">Méthodologie</button></nav>
+    <div class="header-actions"><div class="language-switch" role="group" aria-label="Language" data-i18n-aria="language.label"><button class="language-button active" data-action="language" data-lang="fr" aria-pressed="true">FR</button><button class="language-button" data-action="language" data-lang="en" aria-pressed="false">EN</button></div><button class="button button-secondary" data-action="open-import"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 15v4h14v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="actions.import">Importer</span></button></div>
+  </div></header>
+  <main id="main" class="container">
+    <section class="hero" id="hero"><div class="hero-grid"><div><p class="eyebrow" data-i18n="hero.eyebrow">Orientation scientifique · France</p><h1><span data-i18n="hero.titleA">Des données claires.</span><br><em data-i18n="hero.titleB">Des choix éclairés.</em></h1><p class="hero-lead" data-i18n="hero.lead">Explorez les CPGE scientifiques et les écoles d’ingénieurs, comparez les admissions, les profils au bac, les frais et les débouchés — sans score opaque.</p><div class="hero-actions"><button class="button button-primary" data-action="scroll-results" data-i18n="hero.primary">Explorer les formations</button><button class="button button-secondary" data-action="view" data-view="methodology" data-i18n="hero.secondary">Comprendre les estimations</button></div></div>
+      <aside class="hero-card" aria-label="Three steps" data-i18n-aria="hero.cardLabel"><div class="hero-card-label" data-i18n="hero.cardLabel">Votre shortlist en 3 temps</div><div class="path-step"><span class="step-number">01</span><div><strong data-i18n="hero.step1Title">Explorez</strong><span data-i18n="hero.step1Body">Filtrez par filière, région et profil.</span></div></div><div class="path-step"><span class="step-number">02</span><div><strong data-i18n="hero.step2Title">Comparez</strong><span data-i18n="hero.step2Body">Gardez jusqu’à trois formations côte à côte.</span></div></div><div class="path-step"><span class="step-number">03</span><div><strong data-i18n="hero.step3Title">Vérifiez</strong><span data-i18n="hero.step3Body">Consultez les sources et les pages officielles.</span></div></div></aside>
+    </div></section>
+    <div class="demo-notice" id="data-notice" role="note"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8v5m0 3.5v.1M10.3 4.6 2.8 17.3A2 2 0 0 0 4.5 20h15a2 2 0 0 0 1.7-2.7L13.7 4.6a2 2 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><div><strong id="notice-title" data-i18n="demo.title">Démonstration — valeurs fictives</strong><p id="notice-body" data-i18n="demo.body">Les chiffres et classements intégrés sont inventés pour présenter l’interface. Importez un export réel avant toute décision.</p></div></div>
+    <section class="stats-grid" aria-label="Dataset summary" data-i18n-aria="stats.label"><div class="stat-card"><span class="stat-value" id="stat-programs">0</span><span class="stat-label" data-i18n="stats.programs">formations analysées</span></div><div class="stat-card"><span class="stat-value" id="stat-cpge">0</span><span class="stat-label" data-i18n="stats.cpge">CPGE scientifiques</span></div><div class="stat-card"><span class="stat-value" id="stat-engineering">0</span><span class="stat-label" data-i18n="stats.engineering">cycles ingénieur</span></div><div class="stat-card"><span class="stat-value" id="stat-regions">0</span><span class="stat-label" data-i18n="stats.regions">régions représentées</span></div></section>
+    <section id="explore-view" class="view" aria-labelledby="explore-title"><h2 id="explore-title" hidden data-i18n="nav.explore">Explorer</h2>
+      <form class="panel filters" id="filters" aria-label="Filters" data-i18n-aria="filters.label"><div class="field search-wrap"><label for="search" data-i18n="filters.search">Rechercher</label><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input class="input" id="search" type="search" autocomplete="off" data-i18n-placeholder="filters.searchPlaceholder" placeholder="Formation, lycée, ville…"></div><div class="field"><label for="path-filter" data-i18n="filters.path">Parcours</label><select class="select" id="path-filter"><option value="all" data-i18n="filters.allPaths">Tous les parcours</option><option value="cpge" data-i18n="filters.cpge">CPGE scientifiques</option><option value="engineering-post-bac" data-i18n="filters.engineeringPostBac">Ingénieur post-bac</option><option value="engineering-cpge" data-i18n="filters.engineeringCpge">Ingénieur post-CPGE</option><option value="other" data-i18n="filters.other">Autres formations</option></select></div><div class="field"><label for="region-filter" data-i18n="filters.region">Région</label><select class="select" id="region-filter"><option value="all" data-i18n="filters.allRegions">Toutes les régions</option></select></div><div class="field"><label for="sort-filter" data-i18n="filters.sort">Trier par</label><select class="select" id="sort-filter"><option value="name" data-i18n="sort.name">Nom A–Z</option><option value="bac" data-i18n="sort.bac">Moyenne au bac estimée</option><option value="selectivity" data-i18n="sort.selectivity">Taux de propositions croissant</option><option value="tuition" data-i18n="sort.tuition">Frais croissants</option></select></div><button class="button button-ghost" type="button" data-action="reset-filters" data-i18n="filters.reset">Réinitialiser</button></form>
+      <div class="charts-grid"><article class="panel chart-panel"><div class="panel-heading"><div><h3 data-i18n="charts.scatterTitle">Admissions et profil au bac</h3><p data-i18n="charts.scatterSubtitle">Chaque bulle représente une formation ; sa taille dépend des vœux.</p></div></div><div class="chart-wrap" id="scatter-chart"></div><div class="legend"><span class="legend-item"><i class="legend-dot" style="background:var(--teal)"></i><span data-i18n="filters.cpge">CPGE scientifiques</span></span><span class="legend-item"><i class="legend-dot" style="background:var(--blue)"></i><span data-i18n="filters.engineeringPostBac">Ingénieur post-bac</span></span><span class="legend-item"><i class="legend-dot" style="background:var(--violet)"></i><span data-i18n="filters.engineeringCpge">Ingénieur post-CPGE</span></span></div></article><article class="panel chart-panel"><div class="panel-heading"><div><h3 data-i18n="charts.barTitle">Moyennes au bac estimées</h3><p data-i18n="charts.barSubtitle">Top 7 des résultats filtrés, sur une échelle de 0 à 20.</p></div></div><div class="chart-wrap" id="bar-chart"></div></article></div>
+      <section class="results-section" id="results" aria-labelledby="results-title"><div class="results-header"><div><h2 id="results-title" data-i18n="results.title">Formations</h2><p id="results-count" aria-live="polite"></p></div><div class="results-actions"><button class="button button-secondary button-small" data-action="export" data-i18n="actions.export">Exporter la vue</button></div></div><div class="program-grid" id="program-grid"></div><div id="results-empty" class="empty-state" hidden></div></section>
+    </section>
+    <section id="compare-view" class="view" hidden aria-labelledby="compare-title"><div class="view-heading"><p class="eyebrow" data-i18n="compare.eyebrow">Votre sélection</p><h2 id="compare-title" data-i18n="compare.title">Comparer sans brouiller les sources</h2><p data-i18n="compare.lead">Jusqu’à trois formations, avec les années et les méthodologies visibles.</p></div><div class="compare-toolbar" id="compare-toolbar" hidden><button class="button button-secondary button-small" data-action="print" data-i18n="compare.print">Imprimer la comparaison</button><button class="button button-ghost button-small" data-action="clear-compare" data-i18n="compare.clear">Vider la sélection</button></div><div id="compare-content"></div></section>
+    <section id="methodology-view" class="view methodology" hidden aria-labelledby="methodology-title"><div class="view-heading"><p class="eyebrow" data-i18n="method.eyebrow">Transparence avant précision</p><h2 id="methodology-title" data-i18n="method.title">D’où vient chaque chiffre ?</h2><p data-i18n="method.lead">Une estimation utile doit montrer sa formule, sa population et ses limites.</p></div>
+      <div class="method-grid"><article class="method-card"><span class="step-number">01</span><h3 data-i18n="method.step1Title">Compter les admissions</h3><p data-i18n="method.step1Body">Les données ouvertes Parcoursup décrivent les vœux, propositions et acceptations. Le taux affiché est propositions ÷ vœux, pas une probabilité individuelle.</p></article><article class="method-card"><span class="step-number">02</span><h3 data-i18n="method.step2Title">Estimer depuis les mentions</h3><p data-i18n="method.step2Body">La moyenne utilise les valeurs simplifiées 11, 13, 15 et 18. Elle approxime un profil ; elle ne reconstitue pas les notes individuelles.</p></article><article class="method-card"><span class="step-number">03</span><h3 data-i18n="method.step3Title">Garder les sources séparées</h3><p data-i18n="method.step3Body">Les classements ne sont jamais moyennés entre éditeurs. Année, population et catégorie restent affichées à côté de chaque rang.</p></article></div>
+      <div class="method-detail"><article class="panel method-panel"><h3 data-i18n="method.formulaTitle">La formule de la moyenne au bac</h3><p data-i18n="method.formulaBody">Pour chaque formation, on pondère les effectifs par mention. Cette convention simplifiée est celle documentée par L’Étudiant pour son classement 2025 des écoles d’ingénieurs.</p><code class="formula" data-i18n="method.formula">moyenne estimée = (sans mention × 11 + AB × 13 + B × 15 + TB × 18) ÷ effectif connu</code><div class="example"><strong data-i18n="method.exampleTitle">Exemple</strong><br><span data-i18n="method.exampleBody">10 sans mention, 20 AB, 40 B et 30 TB donnent (110 + 260 + 600 + 540) ÷ 100 = 15,1/20.</span></div><p class="detail-note" data-i18n="method.coverageNote">La confiance dépend de la part des admis couverts par les mentions et de la taille de l’échantillon. Une donnée absente reste « N/D », jamais zéro.</p></article><article class="panel method-panel"><h3 data-i18n="method.limitsTitle">À ne pas conclure trop vite</h3><ul><li data-i18n="method.limit1">Les mentions peuvent ne couvrir que les néo-bacheliers ayant accepté une proposition.</li><li data-i18n="method.limit2">Un taux de propositions dépend du profil, des spécialités et de la politique de l’établissement.</li><li data-i18n="method.limit3">La mention TB regroupe des moyennes très différentes, notamment entre 16 et 20.</li><li data-i18n="method.limit4">Un rang ne mesure ni le bien-être, ni l’adéquation à votre projet, ni la qualité de l’enseignement.</li><li data-i18n="method.limit5">Vérifiez toujours frais, calendrier et prérequis sur la page officielle avant de candidater.</li></ul></article></div>
+      <div class="panel-heading"><div><h3 data-i18n="method.sourcesTitle">Sources et références</h3><p data-i18n="method.sourcesBody">Des liens pour vérifier les données et comprendre les classements.</p></div></div><div class="source-grid" id="source-grid"></div>
+      <article class="panel method-panel"><h3 data-i18n="method.dataTitle">Utiliser vos propres données</h3><p data-i18n="method.dataBody">Le fichier fonctionne sans compte et sans bibliothèque externe. Importez un JSON normalisé ou une URL d’API Opendatasoft publique. Les champs Parcoursup courants sont reconnus ; contrôlez toujours le résultat. Les classements et frais doivent être ajoutés dans le JSON normalisé lorsqu’ils ne sont pas présents dans l’API.</p><div class="data-actions"><button class="button button-primary button-small" data-action="open-import" data-i18n="actions.import">Importer des données</button><button class="button button-secondary button-small" data-action="template" data-i18n="method.template">Télécharger le modèle JSON</button><button class="button button-ghost button-small" data-action="reset-data" data-i18n="method.reset">Revenir à la démo</button></div></article>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><p data-i18n="footer.disclaimer">Projet étudiant indépendant, sans affiliation avec Parcoursup, le ministère ou les éditeurs de classements. Les indicateurs ne remplacent pas les informations officielles.</p><span class="offline-label" data-i18n="footer.offline">HTML autonome · traitement local par défaut</span></div></footer>
+  <div class="shortlist-dock" id="shortlist-dock" hidden></div><div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="detail-dialog" aria-labelledby="detail-dialog-title"><div class="dialog-header"><h2 id="detail-dialog-title" data-i18n="detail.title">Fiche formation</h2><button class="icon-button" data-action="close-detail" data-i18n-aria="common.close" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><div class="dialog-body" id="detail-content"></div></dialog>
+  <dialog id="import-dialog" aria-labelledby="import-dialog-title"><div class="dialog-header"><h2 id="import-dialog-title" data-i18n="import.title">Importer un jeu de données</h2><button class="icon-button" data-action="close-import" data-i18n-aria="common.close" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><div class="dialog-body"><p class="import-intro" data-i18n="import.lead">Chargez un JSON normalisé ou interrogez une API publique Opendatasoft. Maximum 1 000 formations.</p><div class="import-tabs" role="tablist" aria-label="Import type" data-i18n-aria="import.type"><button class="import-tab active" role="tab" aria-selected="true" data-action="import-tab" data-tab="file" data-i18n="import.fileTab">Fichier JSON</button><button class="import-tab" role="tab" aria-selected="false" data-action="import-tab" data-tab="api" data-i18n="import.apiTab">URL d’API</button></div><div class="import-panel" id="import-file-panel" role="tabpanel"><div class="field"><label for="data-file" data-i18n="import.fileLabel">Fichier .json</label><input class="input" id="data-file" type="file" accept="application/json,.json"></div><p class="help-text" data-i18n="import.fileHint">Taille maximale : 3 Mo. Le modèle décrit tous les champs acceptés.</p><button class="button button-primary" data-action="import-file" data-i18n="import.loadFile">Lire le fichier</button></div><div class="import-panel" id="import-api-panel" role="tabpanel" hidden><div class="field"><label for="api-url" data-i18n="import.apiLabel">URL HTTPS d’un domaine public officiel</label><input class="input" id="api-url" type="url" value="https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/records?limit=100"></div><p class="help-text" data-i18n="import.apiHint">Utilisez la console Opendatasoft pour filtrer votre requête. Si le navigateur bloque CORS, téléchargez le JSON puis importez-le comme fichier.</p><button class="button button-primary" data-action="import-api" data-i18n="import.loadApi">Charger l’API</button></div><div id="import-status" aria-live="polite"></div><div class="privacy-note"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.7"/></svg><span data-i18n="import.privacy">Les fichiers sont lus localement. Une requête API part uniquement lorsque vous cliquez sur « Charger l’API ». Aucun cookie, compte ou service tiers.</span></div></div></dialog>
+  <script id="core-script">
+    const CapSupCore = (() => {
+      'use strict';
+      const MENTION_SCORES = [11, 13, 15, 18];
+      const DEFAULT_API_URL = 'https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/records?limit=100';
+      const SOURCES = {
+        parcoursup: { name: 'Parcoursup · SIES', url: 'https://data.education.gouv.fr/explore/dataset/fr-esr-parcoursup/information/' },
+        letudiant: { name: 'L’Étudiant', url: 'https://www.letudiant.fr/etudes/classes-prepa/classement-des-meilleures-prepas-grandes-ecoles.html' },
+        usine: { name: 'L’Usine Nouvelle', url: 'https://www.usinenouvelle.com/' },
+        cti: { name: 'Commission des titres d’ingénieur', url: 'https://www.cti-commission.fr/' },
+        cdefi: { name: 'CDEFI', url: 'https://www.cdefi.fr/' },
+        school: { name: 'Institution', url: '' }
+      };
+      const demo = (id, name, school, track, entry, city, region, applicants, offers, enrolled, bacBands, tuition, ranking, extra = {}) => ({
+        id, name, school, track, entry, city, region, applicants, offers, enrolled,
+        capacity: extra.capacity ?? enrolled, bacBands, tuition,
+        duration: extra.duration ?? (track === 'cpge' ? 2 : entry === 'cpge' ? 3 : 5),
+        public: extra.public ?? true, boarding: extra.boarding ?? false,
+        apprenticeship: extra.apprenticeship ?? false,
+        specialties: extra.specialties ?? ['maths', 'physics'],
+        ranking: ranking ? { value: ranking[0], max: ranking[1], source: ranking[2], year: 2025, category: ranking[3] } : null,
+        scholarship: extra.scholarship ?? null, women: extra.women ?? null,
+        outcomes: extra.outcomes ?? {}, sources: extra.sources ?? ['parcoursup', 'letudiant', 'school'], url: extra.url ?? ''
+      });
+      const DEMO_DATA = {
+        meta: { year: 2025, demo: true, name: 'Demo' },
+        programs: [
+          demo('mpsi-louis-le-grand', 'MPSI', 'Lycée Louis-le-Grand', 'cpge', 'post-bac', 'Paris', 'Île-de-France', 1480, 310, 270, [2, 10, 60, 198], 0, [3, 80, 'letudiant', 'MP'], { boarding: true, scholarship: 18, women: 32, outcomes: { integration: 88, international: 14 }, url: 'https://www.louislegrand.org/' }),
+          demo('pcsi-sainte-genevieve', 'PCSI', 'Lycée Sainte-Geneviève', 'cpge', 'post-bac', 'Versailles', 'Île-de-France', 1390, 330, 270, [8, 30, 90, 142], 2400, [2, 80, 'letudiant', 'PC'], { public: false, boarding: true, scholarship: 12, women: 29, specialties: ['maths', 'physics', 'chemistry'], outcomes: { integration: 91, international: 11 }, url: '' }),
+          demo('mpsi-kleber', 'MPSI', 'Lycée Kléber', 'cpge', 'post-bac', 'Strasbourg', 'Grand Est', 980, 300, 270, [20, 50, 110, 90], 0, [12, 80, 'letudiant', 'MP'], { boarding: true, scholarship: 24, women: 35, outcomes: { integration: 76, international: 18 }, url: 'https://www.lycee-kleber.fr/' }),
+          demo('pcsi-clemenceau', 'PCSI', 'Lycée Clemenceau', 'cpge', 'post-bac', 'Nantes', 'Pays de la Loire', 890, 295, 270, [25, 55, 105, 85], 0, [15, 80, 'letudiant', 'PC'], { boarding: true, scholarship: 27, women: 31, specialties: ['maths', 'physics', 'chemistry'], outcomes: { integration: 71, international: 9 }, url: '' }),
+          demo('bcpst-fermat', 'BCPST', 'Lycée Pierre-de-Fermat', 'cpge', 'post-bac', 'Toulouse', 'Occitanie', 760, 285, 270, [15, 45, 105, 105], 0, [8, 80, 'letudiant', 'BCPST'], { boarding: true, scholarship: 25, women: 48, specialties: ['maths', 'biology', 'chemistry'], outcomes: { integration: 79, international: 12 }, url: '' }),
+          demo('ptsi-martinierre', 'PTSI', 'Lycée La Martinière Monplaisir', 'cpge', 'post-bac', 'Lyon', 'Auvergne-Rhône-Alpes', 690, 290, 270, [35, 65, 105, 65], 0, [22, 80, 'letudiant', 'PT'], { boarding: true, scholarship: 31, women: 26, specialties: ['maths', 'physics', 'si'], outcomes: { integration: 64, international: 8 }, url: '' }),
+          demo('mp2i-du-parc', 'MP2I', 'Lycée du Parc', 'cpge', 'post-bac', 'Lyon', 'Auvergne-Rhône-Alpes', 820, 300, 270, [12, 35, 95, 128], 0, [6, 80, 'letudiant', 'MPI'], { boarding: true, scholarship: 22, women: 28, specialties: ['maths', 'physics', 'cs'], outcomes: { integration: 84, international: 16 }, url: '' }),
+          demo('insa-lyon-post-bac', 'Cycle ingénieur — admission post-bac', 'INSA Lyon', 'engineering', 'post-bac', 'Villeurbanne', 'Auvergne-Rhône-Alpes', 8200, 1450, 1150, [90, 260, 480, 320], 1200, [15, 170, 'usine', 'Engineering'], { scholarship: 26, women: 38, apprenticeship: true, specialties: ['maths', 'physics', 'cs'], outcomes: { employment: 94, salary: 39000, international: 34 }, sources: ['parcoursup', 'usine', 'cti', 'cdefi', 'school'], url: 'https://www.insa-lyon.fr/' }),
+          demo('utc-compiegne-post-bac', 'Cycle ingénieur — admission post-bac', 'Université de technologie de Compiègne', 'engineering', 'post-bac', 'Compiègne', 'Hauts-de-France', 4100, 1080, 850, [100, 240, 330, 180], 2600, [28, 170, 'letudiant', 'Engineering'], { scholarship: 29, women: 36, apprenticeship: true, specialties: ['maths', 'physics', 'cs'], outcomes: { employment: 93, salary: 37500, international: 31 }, sources: ['parcoursup', 'letudiant', 'cti', 'cdefi', 'school'], url: 'https://www.utc.fr/' }),
+          demo('insa-rennes-post-bac', 'Cycle ingénieur — admission post-bac', 'INSA Rennes', 'engineering', 'post-bac', 'Rennes', 'Bretagne', 5600, 1180, 900, [120, 250, 350, 180], 1200, [35, 170, 'usine', 'Engineering'], { scholarship: 28, women: 34, apprenticeship: true, specialties: ['maths', 'physics', 'cs'], outcomes: { employment: 92, salary: 36500, international: 25 }, sources: ['parcoursup', 'usine', 'cti', 'cdefi', 'school'], url: 'https://www.insa-rennes.fr/' }),
+          demo('cpe-lyon-post-bac', 'Cycle préparatoire intégré', 'CPE Lyon', 'engineering', 'post-bac', 'Lyon', 'Auvergne-Rhône-Alpes', 3600, 920, 720, [50, 160, 320, 190], 6500, [20, 170, 'letudiant', 'Engineering'], { public: false, scholarship: 19, women: 32, apprenticeship: true, specialties: ['maths', 'physics', 'chemistry', 'cs'], outcomes: { employment: 95, salary: 38500, international: 28 }, sources: ['parcoursup', 'letudiant', 'cti', 'cdefi', 'school'], url: 'https://www.cpe.fr/' }),
+          demo('esigelec-rouen-post-bac', 'Cycle préparatoire intégré', 'ESIGELEC', 'engineering', 'post-bac', 'Rouen', 'Normandie', 2800, 1020, 800, [160, 260, 260, 120], 7950, [70, 170, 'usine', 'Engineering'], { public: false, scholarship: 16, women: 24, apprenticeship: true, specialties: ['maths', 'physics', 'cs'], outcomes: { employment: 91, salary: 36000, international: 22 }, sources: ['parcoursup', 'usine', 'cti', 'cdefi', 'school'], url: 'https://www.esigelec.fr/' }),
+          demo('polytechnique-cpge', 'Cycle ingénieur', 'École polytechnique', 'engineering', 'cpge', 'Palaiseau', 'Île-de-France', 620, 95, 80, [0, 2, 18, 60], 0, [1, 170, 'letudiant', 'Engineering'], { duration: 3, scholarship: 14, women: 27, specialties: ['maths', 'physics', 'cs'], outcomes: { employment: 96, salary: 48000, international: 42 }, sources: ['letudiant', 'cti', 'cdefi', 'school'], url: 'https://www.polytechnique.edu/' }),
+          demo('centralesupelec-cpge', 'Cycle ingénieur', 'CentraleSupélec', 'engineering', 'cpge', 'Gif-sur-Yvette', 'Île-de-France', 1100, 410, 320, [5, 25, 105, 185], 0, [4, 170, 'letudiant', 'Engineering'], { duration: 3, scholarship: 18, women: 30, apprenticeship: true, specialties: ['maths', 'physics', 'cs'], outcomes: { employment: 95, salary: 44000, international: 38 }, sources: ['letudiant', 'cti', 'cdefi', 'school'], url: 'https://www.centralesupelec.fr/' }),
+          demo('mines-paris-cpge', 'Cycle ingénieur', 'Mines Paris – PSL', 'engineering', 'cpge', 'Paris', 'Île-de-France', 760, 230, 180, [2, 12, 58, 108], 0, [3, 170, 'usine', 'Engineering'], { duration: 3, scholarship: 15, women: 29, specialties: ['maths', 'physics', 'cs'], outcomes: { employment: 96, salary: 46000, international: 40 }, sources: ['usine', 'cti', 'cdefi', 'school'], url: 'https://www.minesparis.psl.eu/' }),
+          demo('ensae-paris-cpge', 'Cycle ingénieur', 'ENSAE Paris', 'engineering', 'cpge', 'Palaiseau', 'Île-de-France', 540, 210, 160, [8, 25, 67, 60], 0, [18, 170, 'letudiant', 'Engineering'], { duration: 3, scholarship: 21, women: 41, specialties: ['maths', 'cs', 'economics'], outcomes: { employment: 95, salary: 45000, international: 36 }, sources: ['letudiant', 'cti', 'cdefi', 'school'], url: 'https://www.ensae.fr/' })
+        ]
+      };
+      const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+      const pick = (record, keys) => {
+        const entries = Object.entries(record);
+        for (const key of keys) {
+          const found = entries.find(([candidate]) => candidate.toLowerCase() === key.toLowerCase());
+          if (found && found[1] !== null && found[1] !== undefined && found[1] !== '') return found[1];
+        }
+        return undefined;
+      };
+      const text = (value, max = 300) => typeof value === 'string' || typeof value === 'number' ? String(value).trim().slice(0, max) : '';
+      const number = value => {
+        if (value === null || value === undefined || value === '' || typeof value === 'boolean') return null;
+        const parsed = Number(value);
+        return Number.isFinite(parsed) ? parsed : null;
+      };
+      const readText = (record, keys, max) => text(pick(record, keys), max);
+      const readNumber = (record, keys) => number(pick(record, keys));
+      const bool = value => {
+        if (typeof value === 'boolean') return value;
+        const normalized = typeof value === 'string' ? value.toLowerCase() : value;
+        if (normalized === 1 || normalized === '1' || normalized === 'true' || normalized === 'public' || normalized === 'oui') return true;
+        if (normalized === 0 || normalized === '0' || normalized === 'false' || normalized === 'private' || normalized === 'privé' || normalized === 'non') return false;
+        return null;
+      };
+      const safeUrl = value => {
+        try {
+          const url = new URL(text(value, 1000));
+          return ['https:', 'http:'].includes(url.protocol) ? url.href : '';
+        } catch { return ''; }
+      };
+      const slugify = value => text(value, 160).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80);
+      const detectTrack = value => {
+        const label = text(value, 1000).toLowerCase();
+        if (/ingénieur|ingenieur|engineering/.test(label)) return 'engineering';
+        if (/cpge|prépa|prepa|mpsi|pcsi|ptsi|mp2i|bcpst|\bmpi\b|\bpsi\b|\btsi\b/.test(label)) return 'cpge';
+        return 'other';
+      };
+      const detectEntry = (track, value) => {
+        const label = text(value, 1000).toLowerCase();
+        if (track === 'cpge' || /post[- ]?bac/.test(label)) return 'post-bac';
+        if (/post[- ]?(cpge|prépa|prepa)/.test(label)) return 'cpge';
+        return 'unknown';
+      };
+      const getPath = program => program.track === 'cpge' ? 'cpge' : program.track === 'engineering' ? `engineering-${program.entry === 'cpge' ? 'cpge' : program.entry === 'post-bac' ? 'post-bac' : 'unknown'}` : 'other';
+      const estimateBac = bands => {
+        if (!Array.isArray(bands) || bands.length !== 4) return null;
+        const clean = bands.map(number);
+        if (clean.some(value => value === null || value < 0)) return null;
+        const total = clean.reduce((sum, value) => sum + value, 0);
+        if (!total) return null;
+        return { mean: clean.reduce((sum, value, index) => sum + value * MENTION_SCORES[index], 0) / total, total, bands: clean };
+      };
+      const offerRate = program => program.applicants > 0 ? program.offers / program.applicants : null;
+      const bacConfidence = (program, estimate) => {
+        if (!estimate || !program.enrolled) return 'low';
+        const coverage = estimate.total / program.enrolled;
+        if (coverage >= .7 && estimate.total >= 50) return 'high';
+        if (coverage >= .35 && estimate.total >= 20) return 'medium';
+        return 'low';
+      };
+      const percentValue = value => {
+        const parsed = number(value);
+        return parsed !== null && parsed >= 0 && parsed <= 100 ? parsed : null;
+      };
+      const normalizeProgram = (raw, index) => {
+        if (!isObject(raw)) throw new Error('invalid-program');
+        const name = readText(raw, ['name', 'lib_for_voe_ins', 'form_lib_voe_acc', 'formation', 'fili', 'libelle_formation']);
+        if (!name) throw new Error('missing-name');
+        const school = readText(raw, ['school', 'lib_etab', 'etab', 'lib_etablissement', 'nom_etab', 'etablissement']) || name;
+        const descriptive = `${name} ${readText(raw, ['fili', 'form_lib_voe_acc', 'lib_for_voe_ins'], 1000)}`;
+        const track = ['cpge', 'engineering', 'other'].includes(raw.track) ? raw.track : detectTrack(descriptive);
+        const entry = ['post-bac', 'cpge', 'unknown'].includes(raw.entry) ? raw.entry : detectEntry(track, descriptive);
+        const applicants = readNumber(raw, ['applicants', 'voe_tot', 'voeux', 'nb_voeux']) ?? 0;
+        const enrolled = readNumber(raw, ['enrolled', 'acc_tot', 'accepted']) ?? 0;
+        const offers = readNumber(raw, ['offers', 'prop_tot', 'propositions', 'nb_propositions']) ?? enrolled;
+        const capacity = readNumber(raw, ['capacity', 'capa_fin']);
+        const tuition = readNumber(raw, ['tuition', 'fees', 'frais_scolarite']);
+        const duration = readNumber(raw, ['duration', 'duree']);
+        if ([applicants, enrolled, offers].some(value => value < 0) || offers > applicants || enrolled > offers || (capacity !== null && capacity < 0) || (tuition !== null && tuition < 0) || (duration !== null && duration <= 0)) throw new Error('invalid-counts');
+        let bacBands = null;
+        if (Array.isArray(raw.bacBands) && raw.bacBands.length === 4) {
+          const candidate = raw.bacBands.map(number);
+          if (candidate.every(value => value !== null && value >= 0)) bacBands = candidate;
+        } else {
+          const none = readNumber(raw, ['none', 'sans_mention', 'acc_sansmention', 'acc_neobac_sans_mention', 'acc_neobac_sm', 'acc_neobac_ment_sm', 'acc_sans_mention', 'acc_ment_sm']);
+          const ab = readNumber(raw, ['ab', 'acc_neobac_ab', 'acc_neobac_ment_ab', 'acc_neobac_assez_bien', 'acc_ab', 'acc_ment_ab']);
+          const bien = readNumber(raw, ['b', 'acc_neobac_b', 'acc_neobac_ment_b', 'acc_neobac_bien', 'acc_b', 'acc_ment_b']);
+          const tb = readNumber(raw, ['tb', 'acc_neobac_tb', 'acc_neobac_ment_tb', 'acc_neobac_tb_hors_fel', 'acc_neobac_tres_bien', 'acc_tb', 'acc_ment_tb']);
+          const fel = readNumber(raw, ['felicitations', 'acc_tbf', 'acc_neobac_tb_fel', 'acc_neobac_fel', 'acc_neobac_ment_tb_fel', 'acc_neobac_tres_bien_felicitations', 'acc_tb_fel', 'acc_ment_tb_fel']) ?? 0;
+          if ([none, ab, bien, tb, fel].some(value => value !== null && value < 0)) throw new Error('invalid-counts');
+          if ([none, ab, bien, tb].some(value => value !== null)) bacBands = [none ?? 0, ab ?? 0, bien ?? 0, (tb ?? 0) + fel];
+        }
+        const rankingRaw = isObject(raw.ranking) ? raw.ranking : null;
+        const rankValue = rankingRaw ? number(rankingRaw.value) : null;
+        const rankMax = rankingRaw ? number(rankingRaw.max) : null;
+        const ranking = rankingRaw && rankValue !== null && rankValue > 0 ? { value: rankValue, max: rankMax !== null && rankMax >= rankValue ? rankMax : null, source: text(rankingRaw.source, 80) || 'unknown', year: number(rankingRaw.year), category: text(rankingRaw.category, 100) } : null;
+        const outcomesRaw = isObject(raw.outcomes) ? raw.outcomes : {};
+        const outcomeNumber = key => {
+          const value = number(outcomesRaw[key]);
+          return value !== null && value >= 0 ? value : null;
+        };
+        const specialtiesRaw = Array.isArray(raw.specialties) ? raw.specialties : text(raw.specialties, 500).split(',');
+        const specialties = specialtiesRaw.map(value => text(value, 60)).filter(Boolean).slice(0, 10);
+        const sources = Array.isArray(raw.sources) ? raw.sources.map(value => text(value, 60)).filter(Boolean).slice(0, 10) : ['parcoursup'];
+        if (ranking && ranking.source && !sources.includes(ranking.source)) sources.push(ranking.source);
+        const url = safeUrl(pick(raw, ['url', 'fiche', 'website']));
+        if (url && !sources.includes('school')) sources.push('school');
+        const id = slugify(readText(raw, ['id', 'cod_aff_form', 'code_formation'], 160) || `${school}-${name}`) || `program-${index + 1}`;
+        return {
+          id, name, school, track, entry,
+          city: readText(raw, ['city', 'ville', 'commune', 'lib_com_aff']) || '—',
+          region: readText(raw, ['region', 'region_etab_aff', 'academie', 'lib_acad_aff']) || '—',
+          applicants, offers, enrolled, capacity, bacBands, tuition, duration,
+          public: bool(pick(raw, ['public', 'is_public', 'contrat_etab'])),
+          boarding: bool(pick(raw, ['boarding', 'internat'])),
+          apprenticeship: bool(pick(raw, ['apprenticeship', 'apprentissage'])),
+          specialties, ranking,
+          scholarship: percentValue(pick(raw, ['scholarship', 'pct_bours'])),
+          women: percentValue(pick(raw, ['women', 'pct_f'])),
+          outcomes: { integration: percentValue(outcomesRaw.integration), employment: percentValue(outcomesRaw.employment), salary: outcomeNumber('salary'), international: percentValue(outcomesRaw.international) },
+          sources, url
+        };
+      };
+      const normalizeDataset = input => {
+        if (!isObject(input) && !Array.isArray(input)) throw new Error('invalid-dataset');
+        const normalized = isObject(input) && Array.isArray(input.programs);
+        const records = Array.isArray(input) ? input : normalized ? input.programs : Array.isArray(input.results) ? input.results : Array.isArray(input.records) ? input.records : null;
+        if (!records || !records.length) throw new Error('no-records');
+        const programs = [];
+        const ids = new Set();
+        let skipped = 0;
+        records.slice(0, 1000).forEach((record, index) => {
+          try {
+            const program = normalizeProgram(isObject(record) && isObject(record.fields) ? record.fields : record, index);
+            let id = program.id;
+            let suffix = 2;
+            while (ids.has(id)) id = `${program.id}-${suffix++}`;
+            program.id = id;
+            ids.add(id);
+            programs.push(program);
+          } catch { skipped += 1; }
+        });
+        if (records.length > 1000) skipped += records.length - 1000;
+        if (!programs.length) throw new Error('no-valid-programs');
+        const meta = isObject(input) && isObject(input.meta) ? input.meta : {};
+        const firstRecord = isObject(records[0]) ? records[0] : {};
+        const first = isObject(firstRecord.fields) ? firstRecord.fields : firstRecord;
+        const year = number(meta.year) ?? readNumber(first, ['year', 'session', 'annee', 'annee_session']);
+        return { data: { meta: { year, demo: normalized ? Boolean(meta.demo) : false, name: text(meta.name, 120), sourceUrl: safeUrl(meta.sourceUrl) }, programs }, skipped };
+      };
+      const normalizeSearch = value => text(value, 1000).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      const filterPrograms = (programs, filters, locale) => {
+        const query = normalizeSearch(filters.search);
+        const filtered = programs.filter(program => {
+          const haystack = normalizeSearch(`${program.name} ${program.school} ${program.city} ${program.region} ${program.specialties.join(' ')}`);
+          return (!query || haystack.includes(query)) && (filters.path === 'all' || getPath(program) === filters.path) && (filters.region === 'all' || program.region === filters.region);
+        });
+        return filtered.sort((a, b) => {
+          if (filters.sort === 'bac') return (estimateBac(b.bacBands)?.mean ?? -1) - (estimateBac(a.bacBands)?.mean ?? -1);
+          if (filters.sort === 'selectivity') return (offerRate(a) ?? Infinity) - (offerRate(b) ?? Infinity);
+          if (filters.sort === 'tuition') return (a.tuition ?? Infinity) - (b.tuition ?? Infinity);
+          return `${a.name} ${a.school}`.localeCompare(`${b.name} ${b.school}`, locale, { sensitivity: 'base' });
+        });
+      };
+      const createTemplate = () => ({
+        meta: { year: 2025, demo: true, name: 'Template — replace with verified data', sourceUrl: '' },
+        programs: [{
+          id: 'example-mpsi', name: 'MPSI', school: 'Example high school', track: 'cpge', entry: 'post-bac', city: 'Lyon', region: 'Auvergne-Rhône-Alpes',
+          applicants: 500, offers: 120, enrolled: 100, capacity: 100, bacBands: [10, 20, 40, 30], tuition: 0, duration: 2,
+          public: true, boarding: true, apprenticeship: false, specialties: ['maths', 'physics'],
+          ranking: { value: 10, max: 80, source: 'letudiant', year: 2025, category: 'MP' }, scholarship: 20, women: 35,
+          outcomes: { integration: 75, employment: null, salary: null, international: 10 }, sources: ['parcoursup', 'letudiant', 'school'], url: 'https://example.org/'
+        }]
+      });
+      return { MENTION_SCORES, DEFAULT_API_URL, SOURCES, DEMO_DATA, getPath, estimateBac, offerRate, bacConfidence, normalizeDataset, filterPrograms, createTemplate, safeUrl, slugify };
+    })();
+  </script>
+  <script id="app-script">
+    (() => {
+      'use strict';
+      const { MENTION_SCORES, DEFAULT_API_URL, SOURCES, DEMO_DATA, getPath, estimateBac, offerRate, bacConfidence, normalizeDataset, filterPrograms, createTemplate, safeUrl } = CapSupCore;
+      const STORAGE = { lang: 'capsup-lang', data: 'capsup-data', shortlist: 'capsup-shortlist' };
+      const COLORS = { cpge: '#0f766e', 'engineering-post-bac': '#2563eb', 'engineering-cpge': '#7c3aed', 'engineering-unknown': '#7c3aed', other: '#64748b' };
+      const MENTION_COLORS = ['#cbd5ce', '#8fc7ba', '#3b9b8c', '#14263d'];
+      const translations = {
+        fr: {
+          'skip': 'Aller au contenu', 'nav.label': 'Navigation principale', 'nav.explore': 'Explorer', 'nav.compare': 'Comparer', 'nav.methodology': 'Méthodologie', 'language.label': 'Langue', 'actions.import': 'Importer', 'actions.export': 'Exporter la vue',
+          'hero.eyebrow': 'Orientation scientifique · France', 'hero.titleA': 'Des données claires.', 'hero.titleB': 'Des choix éclairés.', 'hero.lead': 'Explorez les CPGE scientifiques et les écoles d’ingénieurs, comparez les admissions, les profils au bac, les frais et les débouchés — sans score opaque.', 'hero.primary': 'Explorer les formations', 'hero.secondary': 'Comprendre les estimations', 'hero.cardLabel': 'Votre shortlist en 3 temps', 'hero.step1Title': 'Explorez', 'hero.step1Body': 'Filtrez par filière, région et profil.', 'hero.step2Title': 'Comparez', 'hero.step2Body': 'Gardez jusqu’à trois formations côte à côte.', 'hero.step3Title': 'Vérifiez', 'hero.step3Body': 'Consultez les sources et les pages officielles.',
+          'demo.title': 'Démonstration — valeurs fictives', 'demo.body': 'Les chiffres et classements intégrés sont inventés pour présenter l’interface. Importez un export réel avant toute décision.', 'demo.importedTitle': 'Jeu importé — vérification requise', 'demo.importedBody': 'Les valeurs affichées viennent de votre import. Contrôlez les champs reconnus, l’année et les données manquantes. Les classements ne sont pas déduits automatiquement.',
+          'stats.label': 'Résumé du jeu de données', 'stats.programs': 'formations analysées', 'stats.cpge': 'CPGE scientifiques', 'stats.engineering': 'cycles ingénieur', 'stats.regions': 'régions représentées',
+          'filters.label': 'Filtres', 'filters.search': 'Rechercher', 'filters.searchPlaceholder': 'Formation, lycée, ville…', 'filters.path': 'Parcours', 'filters.allPaths': 'Tous les parcours', 'filters.cpge': 'CPGE scientifiques', 'filters.engineeringPostBac': 'Ingénieur post-bac', 'filters.engineeringCpge': 'Ingénieur post-CPGE', 'filters.other': 'Autres formations', 'filters.region': 'Région', 'filters.allRegions': 'Toutes les régions', 'filters.sort': 'Trier par', 'filters.reset': 'Réinitialiser',
+          'sort.name': 'Nom A–Z', 'sort.bac': 'Moyenne au bac estimée', 'sort.selectivity': 'Taux de propositions croissant', 'sort.tuition': 'Frais croissants',
+          'charts.scatterTitle': 'Admissions et profil au bac', 'charts.scatterSubtitle': 'Chaque bulle représente une formation ; sa taille dépend des vœux.', 'charts.barTitle': 'Moyennes au bac estimées', 'charts.barSubtitle': 'Top 7 des résultats filtrés, sur une échelle de 0 à 20.', 'charts.offerAxis': 'Propositions / vœux (%)', 'charts.bacAxis': 'Moyenne estimée (/20)', 'charts.noData': 'Aucune donnée suffisante pour ce graphique.', 'charts.bacShort': 'Bac estimé',
+          'results.title': 'Formations', 'results.count': '{count} résultat(s) · campagne {year}', 'results.emptyTitle': 'Aucune formation ne correspond', 'results.emptyBody': 'Essayez un autre mot-clé ou réinitialisez les filtres.', 'results.reset': 'Réinitialiser les filtres',
+          'card.applicants': 'vœux', 'card.offerRate': 'propositions / vœux', 'card.bacEstimate': 'moyenne bac estimée', 'card.ranking': 'Classement', 'card.tuition': 'Frais / an', 'card.free': 'Aucun frais indiqué', 'card.perYear': '/ an', 'card.details': 'Voir la fiche', 'card.compareAdd': 'Comparer', 'card.compareRemove': 'Retirer', 'card.postBac': 'Post-bac', 'card.postCpge': 'Post-CPGE', 'card.unknownEntry': 'Entrée à vérifier', 'card.public': 'Public', 'card.private': 'Privé', 'card.boarding': 'Internat', 'card.noRanking': 'Non classé / N/D', 'card.notAvailable': 'N/D',
+          'compare.eyebrow': 'Votre sélection', 'compare.title': 'Comparer sans brouiller les sources', 'compare.lead': 'Jusqu’à trois formations, avec les années et les méthodologies visibles.', 'compare.print': 'Imprimer la comparaison', 'compare.clear': 'Vider la sélection', 'compare.emptyTitle': 'Votre shortlist est vide', 'compare.emptyBody': 'Ajoutez jusqu’à trois formations depuis les fiches ou les boutons « Comparer ».', 'compare.emptyCta': 'Explorer les formations', 'compare.program': 'Formation', 'compare.path': 'Parcours', 'compare.location': 'Localisation', 'compare.applicants': 'Vœux', 'compare.offers': 'Propositions', 'compare.enrolled': 'Acceptations', 'compare.offerRate': 'Propositions / vœux', 'compare.bac': 'Moyenne bac estimée', 'compare.ranking': 'Classement', 'compare.tuition': 'Frais annuels', 'compare.scholarship': 'Boursiers parmi les admis', 'compare.women': 'Femmes parmi les admis', 'compare.specialties': 'Spécialités conseillées', 'compare.remove': 'Retirer', 'compare.details': 'Détails',
+          'method.eyebrow': 'Transparence avant précision', 'method.title': 'D’où vient chaque chiffre ?', 'method.lead': 'Une estimation utile doit montrer sa formule, sa population et ses limites.', 'method.step1Title': 'Compter les admissions', 'method.step1Body': 'Les données ouvertes Parcoursup décrivent les vœux, propositions et acceptations. Le taux affiché est propositions ÷ vœux, pas une probabilité individuelle.', 'method.step2Title': 'Estimer depuis les mentions', 'method.step2Body': 'La moyenne utilise les valeurs simplifiées 11, 13, 15 et 18. Elle approxime un profil ; elle ne reconstitue pas les notes individuelles.', 'method.step3Title': 'Garder les sources séparées', 'method.step3Body': 'Les classements ne sont jamais moyennés entre éditeurs. Année, population et catégorie restent affichées à côté de chaque rang.', 'method.formulaTitle': 'La formule de la moyenne au bac', 'method.formulaBody': 'Pour chaque formation, on pondère les effectifs par mention. Cette convention simplifiée est celle documentée par L’Étudiant pour son classement 2025 des écoles d’ingénieurs.', 'method.formula': 'moyenne estimée = (sans mention × 11 + AB × 13 + B × 15 + TB × 18) ÷ effectif connu', 'method.exampleTitle': 'Exemple', 'method.exampleBody': '10 sans mention, 20 AB, 40 B et 30 TB donnent (110 + 260 + 600 + 540) ÷ 100 = 15,1/20.', 'method.coverageNote': 'La confiance dépend de la part des admis couverts par les mentions et de la taille de l’échantillon. Une donnée absente reste « N/D », jamais zéro.', 'method.limitsTitle': 'À ne pas conclure trop vite', 'method.limit1': 'Les mentions peuvent ne couvrir que les néo-bacheliers ayant accepté une proposition.', 'method.limit2': 'Un taux de propositions dépend du profil, des spécialités et de la politique de l’établissement.', 'method.limit3': 'La mention TB regroupe des moyennes très différentes, notamment entre 16 et 20.', 'method.limit4': 'Un rang ne mesure ni le bien-être, ni l’adéquation à votre projet, ni la qualité de l’enseignement.', 'method.limit5': 'Vérifiez toujours frais, calendrier et prérequis sur la page officielle avant de candidater.', 'method.sourcesTitle': 'Sources et références', 'method.sourcesBody': 'Des liens pour vérifier les données et comprendre les classements.', 'method.dataTitle': 'Utiliser vos propres données', 'method.dataBody': 'Le fichier fonctionne sans compte et sans bibliothèque externe. Importez un JSON normalisé ou une URL d’API Opendatasoft publique. Les champs Parcoursup courants sont reconnus ; contrôlez toujours le résultat. Les classements et frais doivent être ajoutés dans le JSON normalisé lorsqu’ils ne sont pas présents dans l’API.', 'method.template': 'Télécharger le modèle JSON', 'method.reset': 'Revenir à la démo',
+          'source.admissions': 'Admissions · open data', 'source.parcoursupDesc': 'Vœux, capacités, propositions, acceptations et profils des admis.', 'source.cpgeRanking': 'Classement · CPGE', 'source.cpgeDesc': 'Taux d’intégration dans des paniers d’écoles et méthodologie.', 'source.engineeringRanking': 'Classement · ingénieur', 'source.engineeringDesc': 'Critères, pondérations et convention simplifiée des mentions.', 'source.accreditation': 'Accréditation', 'source.ctiDesc': 'Habilitation à délivrer le titre d’ingénieur.', 'source.outcomes': 'Débouchés · déclarations', 'source.cdefiDesc': 'Données déclaratives sur les écoles et les diplômés.', 'source.methodology': 'Méthodologie officielle', 'source.methodologyDesc': 'Définitions des 115 variables du jeu Parcoursup 2025.', 'source.visit': 'Consulter la source', 'source.school': 'Établissement / institution',
+          'footer.disclaimer': 'Projet étudiant indépendant, sans affiliation avec Parcoursup, le ministère ou les éditeurs de classements. Les indicateurs ne remplacent pas les informations officielles.', 'footer.offline': 'HTML autonome · traitement local par défaut',
+          'detail.title': 'Fiche formation', 'detail.admissions': 'Entonnoir d’admission', 'detail.applicants': 'Vœux', 'detail.offers': 'Propositions', 'detail.enrolled': 'Acceptations', 'detail.offerRate': 'Propositions / vœux', 'detail.yield': 'Acceptations / propositions', 'detail.bac': 'Profil au bac estimé', 'detail.bacExplainer': 'Moyenne approximative calculée depuis les mentions, pas une moyenne officielle.', 'detail.mentions': 'Répartition des mentions', 'detail.none': 'Sans mention · 11', 'detail.ab': 'Assez bien · 13', 'detail.b': 'Bien · 15', 'detail.tb': 'Très bien · 18', 'detail.sample': '{count} admis avec mention connue', 'detail.coverage': 'Couverture : {value} des acceptations', 'detail.confidence': 'Confiance {level}', 'detail.high': 'élevée', 'detail.medium': 'moyenne', 'detail.low': 'faible', 'detail.formula': 'Calcul : {formula} = {mean}/20', 'detail.outcomes': 'Ouverture et débouchés', 'detail.integration': 'Intégration dans les écoles cibles', 'detail.employment': 'Emploi après le diplôme', 'detail.salary': 'Salaire médian brut / an', 'detail.scholarship': 'Boursiers parmi les admis', 'detail.women': 'Femmes parmi les admis', 'detail.international': 'International / doubles diplômes', 'detail.curriculum': 'Cursus et cadre de vie', 'detail.specialties': 'Spécialités mises en avant', 'detail.duration': 'Durée indicative', 'detail.years': '{count} ans', 'detail.fees': 'Frais de scolarité indicatifs / an', 'detail.officialPage': 'Page officielle', 'detail.sources': 'Sources de la fiche', 'detail.noRanking': 'Aucun classement fourni', 'detail.notAvailable': 'N/D', 'detail.free': '0 € dans ce jeu de données', 'detail.demoWarning': 'Valeur de démonstration fictive.', 'detail.importedWarning': 'Valeur importée : vérifiez-la auprès de la source.',
+          'import.title': 'Importer un jeu de données', 'import.lead': 'Chargez un JSON normalisé ou interrogez une API publique Opendatasoft. Maximum 1 000 formations.', 'import.type': 'Type d’import', 'import.fileTab': 'Fichier JSON', 'import.apiTab': 'URL d’API', 'import.fileLabel': 'Fichier .json', 'import.fileHint': 'Taille maximale : 3 Mo. Le modèle décrit tous les champs acceptés.', 'import.loadFile': 'Lire le fichier', 'import.apiLabel': 'URL HTTPS d’un domaine public officiel', 'import.apiHint': 'Utilisez la console Opendatasoft pour filtrer votre requête. Si le navigateur bloque CORS, téléchargez le JSON puis importez-le comme fichier.', 'import.loadApi': 'Charger l’API', 'import.loading': 'Chargement en cours…', 'import.privacy': 'Les fichiers sont lus localement. Une requête API part uniquement lorsque vous cliquez sur « Charger l’API ». Aucun cookie, compte ou service tiers.', 'import.noFile': 'Choisissez d’abord un fichier JSON.', 'import.tooLarge': 'Le fichier dépasse la limite de 3 Mo.', 'import.invalidJson': 'JSON illisible. Vérifiez la syntaxe du fichier.', 'import.invalidDataset': 'Structure non reconnue. Utilisez le modèle JSON ou un export Opendatasoft.', 'import.noValid': 'Aucune formation valide n’a été trouvée. Contrôlez les noms et les compteurs.', 'import.success': '{count} formations importées{skipped}.', 'import.skipped': ' · {count} ligne(s) ignorée(s)', 'import.apiError': 'API inaccessible ou réponse invalide. Vérifiez l’URL, le réseau et CORS, ou importez un fichier.', 'import.apiHost': 'Utilisez un domaine public officiel de données éducatives françaises.',
+          'toast.added': '{name} ajouté à la comparaison.', 'toast.removed': '{name} retiré de la comparaison.', 'toast.limit': 'La comparaison est limitée à trois formations.', 'toast.exported': 'Vue exportée au format JSON.', 'toast.template': 'Modèle JSON téléchargé.', 'toast.reset': 'Jeu de démonstration restauré.', 'toast.cleared': 'Comparaison vidée.', 'confirm.reset': 'Remplacer le jeu importé par les données de démonstration ?',
+          'common.close': 'Fermer', 'common.unknown': 'Non renseigné', 'common.demo': 'Démo', 'common.imported': 'Importé', 'common.year': 'Campagne {year}', 'common.notSpecified': 'Non précisé', 'common.compare': 'Comparer', 'common.remove': 'Retirer', 'common.na': 'N/D', 'common.home': 'Accueil CapSup',
+          'spec.maths': 'Mathématiques', 'spec.physics': 'Physique', 'spec.chemistry': 'Chimie', 'spec.biology': 'Biologie', 'spec.cs': 'Informatique', 'spec.si': 'Sciences de l’ingénieur', 'spec.economics': 'Économie', 'path.cpge': 'CPGE scientifique', 'path.engineering-post-bac': 'Ingénieur post-bac', 'path.engineering-cpge': 'Ingénieur post-CPGE', 'path.engineering-unknown': 'Cycle ingénieur', 'path.other': 'Autre formation', 'region.unknown': 'Région non renseignée'
+        },
+        en: {
+          'skip': 'Skip to content', 'nav.label': 'Main navigation', 'nav.explore': 'Explore', 'nav.compare': 'Compare', 'nav.methodology': 'Methodology', 'language.label': 'Language', 'actions.import': 'Import', 'actions.export': 'Export view',
+          'hero.eyebrow': 'Science pathways · France', 'hero.titleA': 'Clearer data.', 'hero.titleB': 'Confident choices.', 'hero.lead': 'Explore scientific CPGE and engineering schools, compare admissions, bac profiles, fees and outcomes — without an opaque score.', 'hero.primary': 'Explore programs', 'hero.secondary': 'How estimates work', 'hero.cardLabel': 'Your shortlist in three steps', 'hero.step1Title': 'Explore', 'hero.step1Body': 'Filter by pathway, region and profile.', 'hero.step2Title': 'Compare', 'hero.step2Body': 'Keep up to three programs side by side.', 'hero.step3Title': 'Verify', 'hero.step3Body': 'Check sources and official program pages.',
+          'demo.title': 'Demonstration — fictional values', 'demo.body': 'Built-in figures and rankings are invented to demonstrate the interface. Import a real export before making any decision.', 'demo.importedTitle': 'Imported dataset — verification required', 'demo.importedBody': 'Displayed values come from your import. Check recognized fields, year and missing data. Rankings are not inferred automatically.',
+          'stats.label': 'Dataset summary', 'stats.programs': 'programs analyzed', 'stats.cpge': 'scientific CPGE programs', 'stats.engineering': 'engineering cycles', 'stats.regions': 'regions represented',
+          'filters.label': 'Filters', 'filters.search': 'Search', 'filters.searchPlaceholder': 'Program, school, city…', 'filters.path': 'Pathway', 'filters.allPaths': 'All pathways', 'filters.cpge': 'Scientific CPGE', 'filters.engineeringPostBac': 'Engineering post-bac', 'filters.engineeringCpge': 'Engineering post-CPGE', 'filters.other': 'Other programs', 'filters.region': 'Region', 'filters.allRegions': 'All regions', 'filters.sort': 'Sort by', 'filters.reset': 'Reset',
+          'sort.name': 'Name A–Z', 'sort.bac': 'Estimated bac average', 'sort.selectivity': 'Increasing offer rate', 'sort.tuition': 'Increasing fees',
+          'charts.scatterTitle': 'Admissions and bac profile', 'charts.scatterSubtitle': 'Each bubble is a program; its size represents applications.', 'charts.barTitle': 'Estimated bac averages', 'charts.barSubtitle': 'Top 7 filtered results, on a fixed 0–20 scale.', 'charts.offerAxis': 'Offers / applications (%)', 'charts.bacAxis': 'Estimated average (/20)', 'charts.noData': 'Not enough data for this chart.', 'charts.bacShort': 'Estimated bac',
+          'results.title': 'Programs', 'results.count': '{count} result(s) · {year} cycle', 'results.emptyTitle': 'No matching programs', 'results.emptyBody': 'Try another keyword or reset the filters.', 'results.reset': 'Reset filters',
+          'card.applicants': 'applications', 'card.offerRate': 'offers / applications', 'card.bacEstimate': 'estimated bac average', 'card.ranking': 'Ranking', 'card.tuition': 'Fees / year', 'card.free': 'No fees listed', 'card.perYear': '/ year', 'card.details': 'View details', 'card.compareAdd': 'Compare', 'card.compareRemove': 'Remove', 'card.postBac': 'Post-bac', 'card.postCpge': 'Post-CPGE', 'card.unknownEntry': 'Entry to verify', 'card.public': 'Public', 'card.private': 'Private', 'card.boarding': 'Boarding', 'card.noRanking': 'Unranked / N/A', 'card.notAvailable': 'N/A',
+          'compare.eyebrow': 'Your selection', 'compare.title': 'Compare without blending sources', 'compare.lead': 'Up to three programs, with years and methodologies kept visible.', 'compare.print': 'Print comparison', 'compare.clear': 'Clear selection', 'compare.emptyTitle': 'Your shortlist is empty', 'compare.emptyBody': 'Add up to three programs from the cards or Compare buttons.', 'compare.emptyCta': 'Explore programs', 'compare.program': 'Program', 'compare.path': 'Pathway', 'compare.location': 'Location', 'compare.applicants': 'Applications', 'compare.offers': 'Offers', 'compare.enrolled': 'Accepted', 'compare.offerRate': 'Offers / applications', 'compare.bac': 'Estimated bac average', 'compare.ranking': 'Ranking', 'compare.tuition': 'Annual fees', 'compare.scholarship': 'Scholarship students among admitted', 'compare.women': 'Women among admitted', 'compare.specialties': 'Recommended specialties', 'compare.remove': 'Remove', 'compare.details': 'Details',
+          'method.eyebrow': 'Transparency before precision', 'method.title': 'Where does every figure come from?', 'method.lead': 'A useful estimate must show its formula, population and limitations.', 'method.step1Title': 'Count admissions', 'method.step1Body': 'Parcoursup open data describes applications, offers and acceptances. The displayed rate is offers ÷ applications, not an individual probability.', 'method.step2Title': 'Estimate from mentions', 'method.step2Body': 'The average uses simplified values 11, 13, 15 and 18. It approximates a profile; it does not reconstruct individual grades.', 'method.step3Title': 'Keep sources separate', 'method.step3Body': 'Rankings are never averaged across publishers. Year, population and category stay next to every rank.', 'method.formulaTitle': 'The bac average formula', 'method.formulaBody': 'For each program, headcounts are weighted by mention. This simplified convention is the one documented by L’Étudiant for its 2025 engineering school ranking.', 'method.formula': 'estimated average = (no mention × 11 + AB × 13 + B × 15 + TB × 18) ÷ known headcount', 'method.exampleTitle': 'Example', 'method.exampleBody': '10 no mention, 20 AB, 40 B and 30 TB give (110 + 260 + 600 + 540) ÷ 100 = 15.1/20.', 'method.coverageNote': 'Confidence depends on the share of admitted students covered by mention data and the sample size. Missing data stays N/A, never zero.', 'method.limitsTitle': 'Do not overinterpret', 'method.limit1': 'Mentions may cover only new bac holders who accepted an offer.', 'method.limit2': 'An offer rate depends on profile, specialties and institution policy.', 'method.limit3': 'The TB mention covers very different averages, including scores from 16 to 20.', 'method.limit4': 'A rank measures neither well-being, nor fit with your plans, nor teaching quality.', 'method.limit5': 'Always verify fees, deadlines and prerequisites on the official page before applying.', 'method.sourcesTitle': 'Sources and references', 'method.sourcesBody': 'Links to verify data and understand rankings.', 'method.dataTitle': 'Use your own data', 'method.dataBody': 'The file works without an account or external library. Import normalized JSON or a public Opendatasoft API URL. Common Parcoursup fields are recognized; always check the result. Add rankings and fees to normalized JSON when the API does not provide them.', 'method.template': 'Download JSON template', 'method.reset': 'Return to demo',
+          'source.admissions': 'Admissions · open data', 'source.parcoursupDesc': 'Applications, capacity, offers, acceptances and admitted profiles.', 'source.cpgeRanking': 'Ranking · CPGE', 'source.cpgeDesc': 'Integration rates into school panels and methodology.', 'source.engineeringRanking': 'Ranking · engineering', 'source.engineeringDesc': 'Criteria, weights and simplified mention convention.', 'source.accreditation': 'Accreditation', 'source.ctiDesc': 'Authorization to award the French engineering degree.', 'source.outcomes': 'Outcomes · reported data', 'source.cdefiDesc': 'Declarative data about schools and graduates.', 'source.methodology': 'Official methodology', 'source.methodologyDesc': 'Definitions for the 115 fields in the 2025 Parcoursup dataset.', 'source.visit': 'Visit source', 'source.school': 'School / institution',
+          'footer.disclaimer': 'Independent student project, not affiliated with Parcoursup, the ministry or ranking publishers. Indicators do not replace official information.', 'footer.offline': 'Self-contained HTML · local processing by default',
+          'detail.title': 'Program profile', 'detail.admissions': 'Admissions funnel', 'detail.applicants': 'Applications', 'detail.offers': 'Offers', 'detail.enrolled': 'Accepted', 'detail.offerRate': 'Offers / applications', 'detail.yield': 'Accepted / offers', 'detail.bac': 'Estimated bac profile', 'detail.bacExplainer': 'Approximate average calculated from mentions, not an official mean.', 'detail.mentions': 'Mention distribution', 'detail.none': 'No mention · 11', 'detail.ab': 'Fairly good · 13', 'detail.b': 'Good · 15', 'detail.tb': 'High honours · 18', 'detail.sample': '{count} admitted students with known mention', 'detail.coverage': 'Coverage: {value} of acceptances', 'detail.confidence': '{level} confidence', 'detail.high': 'High', 'detail.medium': 'Medium', 'detail.low': 'Low', 'detail.formula': 'Calculation: {formula} = {mean}/20', 'detail.outcomes': 'Access and outcomes', 'detail.integration': 'Integration into target schools', 'detail.employment': 'Employment after graduation', 'detail.salary': 'Median gross salary / year', 'detail.scholarship': 'Scholarship students among admitted', 'detail.women': 'Women among admitted', 'detail.international': 'International / double degrees', 'detail.curriculum': 'Curriculum and student life', 'detail.specialties': 'Highlighted specialties', 'detail.duration': 'Indicative duration', 'detail.years': '{count} years', 'detail.fees': 'Indicative tuition fees / year', 'detail.officialPage': 'Official page', 'detail.sources': 'Profile sources', 'detail.noRanking': 'No ranking supplied', 'detail.notAvailable': 'N/A', 'detail.free': '€0 in this dataset', 'detail.demoWarning': 'Fictional demonstration value.', 'detail.importedWarning': 'Imported value: verify it with the source.',
+          'import.title': 'Import a dataset', 'import.lead': 'Load normalized JSON or query a public Opendatasoft API. Maximum 1,000 programs.', 'import.type': 'Import type', 'import.fileTab': 'JSON file', 'import.apiTab': 'API URL', 'import.fileLabel': '.json file', 'import.fileHint': 'Maximum size: 3 MB. The template describes every accepted field.', 'import.loadFile': 'Read file', 'import.apiLabel': 'HTTPS URL on an official public domain', 'import.apiHint': 'Use the Opendatasoft console to filter your query. If the browser blocks CORS, download the JSON and import it as a file.', 'import.loadApi': 'Load API', 'import.loading': 'Loading…', 'import.privacy': 'Files are read locally. An API request is sent only when you click Load API. No cookie, account or third-party service.', 'import.noFile': 'Choose a JSON file first.', 'import.tooLarge': 'The file exceeds the 3 MB limit.', 'import.invalidJson': 'Unreadable JSON. Check the file syntax.', 'import.invalidDataset': 'Unrecognized structure. Use the JSON template or an Opendatasoft export.', 'import.noValid': 'No valid program was found. Check names and counters.', 'import.success': '{count} programs imported{skipped}.', 'import.skipped': ' · {count} row(s) skipped', 'import.apiError': 'API unavailable or invalid response. Check URL, network and CORS, or import a file.', 'import.apiHost': 'Use an official French education open-data domain.',
+          'toast.added': '{name} added to comparison.', 'toast.removed': '{name} removed from comparison.', 'toast.limit': 'Comparison is limited to three programs.', 'toast.exported': 'View exported as JSON.', 'toast.template': 'JSON template downloaded.', 'toast.reset': 'Demonstration dataset restored.', 'toast.cleared': 'Comparison cleared.', 'confirm.reset': 'Replace the imported dataset with demonstration data?',
+          'common.close': 'Close', 'common.unknown': 'Not specified', 'common.demo': 'Demo', 'common.imported': 'Imported', 'common.year': '{year} cycle', 'common.notSpecified': 'Not specified', 'common.compare': 'Compare', 'common.remove': 'Remove', 'common.na': 'N/A', 'common.home': 'CapSup home',
+          'spec.maths': 'Mathematics', 'spec.physics': 'Physics', 'spec.chemistry': 'Chemistry', 'spec.biology': 'Biology', 'spec.cs': 'Computer science', 'spec.si': 'Engineering sciences', 'spec.economics': 'Economics', 'path.cpge': 'Scientific CPGE', 'path.engineering-post-bac': 'Engineering post-bac', 'path.engineering-cpge': 'Engineering post-CPGE', 'path.engineering-unknown': 'Engineering cycle', 'path.other': 'Other program', 'region.unknown': 'Region not specified'
+        }
+      };
+      const state = { lang: 'fr', view: 'explore', data: JSON.parse(JSON.stringify(DEMO_DATA)), filters: { search: '', path: 'all', region: 'all', sort: 'name' }, shortlist: [], importTab: 'file', detailId: null };
+      const $ = selector => document.querySelector(selector);
+      const $$ = selector => [...document.querySelectorAll(selector)];
+      const locale = () => state.lang === 'fr' ? 'fr-FR' : 'en-GB';
+      const t = (key, variables = {}) => {
+        let value = translations[state.lang][key] ?? translations.fr[key] ?? key;
+        Object.entries(variables).forEach(([name, replacement]) => { value = value.replaceAll(`{${name}}`, String(replacement)); });
+        return value;
+      };
+      const escapeHtml = value => String(value ?? '').replace(/[&<>'"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[character]);
+      const formatNumber = value => value === null || value === undefined || !Number.isFinite(Number(value)) ? t('common.na') : new Intl.NumberFormat(locale()).format(Number(value));
+      const formatDecimal = value => value === null || value === undefined || !Number.isFinite(Number(value)) ? t('common.na') : new Intl.NumberFormat(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(Number(value));
+      const formatPercent = value => value === null || value === undefined || !Number.isFinite(Number(value)) ? t('common.na') : new Intl.NumberFormat(locale(), { style: 'percent', maximumFractionDigits: 1 }).format(Number(value));
+      const formatMoney = value => value === null || value === undefined || !Number.isFinite(Number(value)) ? t('common.na') : new Intl.NumberFormat(locale(), { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(Number(value));
+      const programById = id => state.data.programs.find(program => program.id === id);
+      const pathKey = program => `path.${getPath(program)}`;
+      const pathColor = program => COLORS[getPath(program)] || COLORS.other;
+      const specialty = value => t(`spec.${value}`) === `spec.${value}` ? value : t(`spec.${value}`);
+      const rankingText = program => {
+        if (!program.ranking) return t('card.noRanking');
+        const source = SOURCES[program.ranking.source]?.name || program.ranking.source || t('common.unknown');
+        const year = program.ranking.year ? ` · ${formatNumber(program.ranking.year)}` : '';
+        return `#${formatNumber(program.ranking.value)}${program.ranking.max ? ` / ${formatNumber(program.ranking.max)}` : ''} · ${source}${year}`;
+      };
+      const tuitionText = program => program.tuition === 0 ? t('card.free') : program.tuition === null || program.tuition === undefined ? t('common.na') : `${formatMoney(program.tuition)} ${t('card.perYear')}`;
+      const yearText = () => state.data.meta.year ? t('common.year', { year: state.data.meta.year }) : t('common.notSpecified');
+      const store = (key, value) => { try { localStorage.setItem(key, typeof value === 'string' ? value : JSON.stringify(value)); } catch {} };
+      const readStore = key => { try { return localStorage.getItem(key); } catch { return null; } };
+      let toastTimer;
+      const toast = message => {
+        const element = $('#toast');
+        clearTimeout(toastTimer);
+        element.textContent = message;
+        element.hidden = false;
+        toastTimer = setTimeout(() => { element.hidden = true; }, 3600);
+      };
+      const setStatus = (type, message) => { $('#import-status').innerHTML = message ? `<div class="form-status ${type}">${escapeHtml(message)}</div>` : ''; };
+      const saveData = () => store(STORAGE.data, state.data);
+      const saveShortlist = () => store(STORAGE.shortlist, state.shortlist);
+      const loadInitialState = () => {
+        const savedLang = readStore(STORAGE.lang);
+        state.lang = savedLang === 'en' || savedLang === 'fr' ? savedLang : navigator.language.toLowerCase().startsWith('en') ? 'en' : 'fr';
+        const savedData = readStore(STORAGE.data);
+        if (savedData) {
+          try { state.data = normalizeDataset(JSON.parse(savedData)).data; } catch {}
+        }
+        const savedShortlist = readStore(STORAGE.shortlist);
+        if (savedShortlist) {
+          try { state.shortlist = JSON.parse(savedShortlist).filter(id => programById(id)).slice(0, 3); } catch {}
+        }
+      };
+      const applyStaticTranslations = () => {
+        document.documentElement.lang = state.lang;
+        document.title = state.lang === 'fr' ? 'CapSup — Analyse Parcoursup' : 'CapSup — Parcoursup Insights';
+        $$('[data-i18n]').forEach(element => { element.textContent = t(element.dataset.i18n); });
+        $$('[data-i18n-placeholder]').forEach(element => { element.placeholder = t(element.dataset.i18nPlaceholder); });
+        $$('[data-i18n-aria]').forEach(element => { element.setAttribute('aria-label', t(element.dataset.i18nAria)); });
+        $$('[data-action="language"]').forEach(button => {
+          const active = button.dataset.lang === state.lang;
+          button.classList.toggle('active', active);
+          button.setAttribute('aria-pressed', String(active));
+        });
+        $('.brand').setAttribute('aria-label', t('common.home'));
+      };
+      const renderNotice = () => {
+        const demo = state.data.meta.demo;
+        $('#notice-title').textContent = t(demo ? 'demo.title' : 'demo.importedTitle');
+        $('#notice-body').textContent = t(demo ? 'demo.body' : 'demo.importedBody');
+        $('#data-notice').style.background = demo ? '' : 'var(--blue-soft)';
+        $('#data-notice').style.borderColor = demo ? '' : '#c8d8f5';
+        $('#data-notice').style.color = demo ? '' : '#24479a';
+      };
+      const renderStats = () => {
+        const programs = state.data.programs;
+        $('#stat-programs').textContent = formatNumber(programs.length);
+        $('#stat-cpge').textContent = formatNumber(programs.filter(program => program.track === 'cpge').length);
+        $('#stat-engineering').textContent = formatNumber(programs.filter(program => program.track === 'engineering').length);
+        $('#stat-regions').textContent = formatNumber(new Set(programs.map(program => program.region).filter(region => region && region !== '—')).size);
+      };
+      const renderRegions = () => {
+        const select = $('#region-filter');
+        const regions = [...new Set(state.data.programs.map(program => program.region).filter(Boolean))].sort((a, b) => a.localeCompare(b, locale()));
+        if (state.filters.region !== 'all' && !regions.includes(state.filters.region)) state.filters.region = 'all';
+        select.innerHTML = `<option value="all">${escapeHtml(t('filters.allRegions'))}</option>${regions.map(region => `<option value="${escapeHtml(region)}">${escapeHtml(region === '—' ? t('region.unknown') : region)}</option>`).join('')}`;
+        select.value = state.filters.region;
+      };
+      const renderFilters = () => {
+        $('#search').value = state.filters.search;
+        $('#path-filter').value = state.filters.path;
+        $('#sort-filter').value = state.filters.sort;
+        renderRegions();
+      };
+      const badgeHtml = program => {
+        const badges = [`<span class="badge badge-accent">${escapeHtml(t(pathKey(program)))}</span>`];
+        if (program.public !== null && program.public !== undefined) badges.push(`<span class="badge">${escapeHtml(t(program.public ? 'card.public' : 'card.private'))}</span>`);
+        if (program.boarding) badges.push(`<span class="badge">${escapeHtml(t('card.boarding'))}</span>`);
+        return badges.join('');
+      };
+      const programCard = (program, index) => {
+        const estimate = estimateBac(program.bacBands);
+        const selected = state.shortlist.includes(program.id);
+        const color = pathColor(program);
+        return `<article class="program-card${selected ? ' selected' : ''}" style="--accent:${color}">
+          <div class="card-top"><div class="badges">${badgeHtml(program)}</div><span class="card-index">${String(index + 1).padStart(2, '0')}</span></div>
+          <h3>${escapeHtml(program.name)}</h3><p class="school-name">${escapeHtml(program.school)}</p><p class="location">${escapeHtml(program.city)} · ${escapeHtml(program.region === '—' ? t('region.unknown') : program.region)}</p>
+          <div class="card-metrics"><div class="metric"><span class="metric-value">${formatNumber(program.applicants)}</span><span class="metric-label">${escapeHtml(t('card.applicants'))}</span></div><div class="metric"><span class="metric-value">${formatPercent(offerRate(program))}</span><span class="metric-label">${escapeHtml(t('card.offerRate'))}</span></div><div class="metric"><span class="metric-value">${estimate ? `~${formatDecimal(estimate.mean)}` : t('common.na')}</span><span class="metric-label">${escapeHtml(t('card.bacEstimate'))}</span></div></div>
+          <div class="card-meta"><div class="meta-row"><span>${escapeHtml(t('card.ranking'))}</span><span>${escapeHtml(rankingText(program))}</span></div><div class="meta-row"><span>${escapeHtml(t('card.tuition'))}</span><span>${escapeHtml(tuitionText(program))}</span></div></div>
+          <div class="card-actions"><button class="button button-secondary button-small" data-action="details" data-id="${escapeHtml(program.id)}">${escapeHtml(t('card.details'))}</button><button class="button button-small ${selected ? 'compare-active' : 'button-secondary'}" data-action="toggle-compare" data-id="${escapeHtml(program.id)}" aria-pressed="${selected}">${escapeHtml(t(selected ? 'card.compareRemove' : 'card.compareAdd'))}</button></div>
+        </article>`;
+      };
+      const renderPrograms = () => {
+        const programs = filterPrograms(state.data.programs, state.filters, locale());
+        $('#results-count').textContent = t('results.count', { count: formatNumber(programs.length), year: state.data.meta.year || '—' });
+        $('#program-grid').innerHTML = programs.map(programCard).join('');
+        $('#program-grid').hidden = !programs.length;
+        const empty = $('#results-empty');
+        empty.hidden = Boolean(programs.length);
+        if (!programs.length) empty.innerHTML = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4 4M8.5 11h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><h3>${escapeHtml(t('results.emptyTitle'))}</h3><p>${escapeHtml(t('results.emptyBody'))}</p><button class="button button-secondary button-small" data-action="reset-filters">${escapeHtml(t('results.reset'))}</button>`;
+        renderCharts(programs);
+      };
+      const renderScatter = programs => {
+        const points = programs.filter(program => estimateBac(program.bacBands) && offerRate(program) !== null);
+        if (!points.length) return `<div class="chart-empty">${escapeHtml(t('charts.noData'))}</div>`;
+        const width = 760, height = 350, margin = { left: 62, right: 24, top: 22, bottom: 58 };
+        const innerW = width - margin.left - margin.right, innerH = height - margin.top - margin.bottom;
+        const x = value => margin.left + Math.max(0, Math.min(1, value)) * innerW;
+        const y = value => margin.top + (20 - Math.max(10, Math.min(20, value))) / 10 * innerH;
+        const grid = [0, 25, 50, 75, 100].map(tick => `<line class="grid-line" x1="${x(tick / 100)}" y1="${margin.top}" x2="${x(tick / 100)}" y2="${height - margin.bottom}"/><text class="axis-text" x="${x(tick / 100)}" y="${height - margin.bottom + 22}" text-anchor="middle">${tick}%</text>`).join('');
+        const yGrid = [10, 12, 14, 16, 18, 20].map(tick => `<line class="grid-line" x1="${margin.left}" y1="${y(tick)}" x2="${width - margin.right}" y2="${y(tick)}"/><text class="axis-text" x="${margin.left - 12}" y="${y(tick) + 4}" text-anchor="end">${tick}</text>`).join('');
+        const circles = points.map(program => {
+          const estimate = estimateBac(program.bacBands);
+          const cx = x(offerRate(program)), cy = y(estimate.mean);
+          const radius = Math.max(6, Math.min(17, 5 + Math.sqrt(program.applicants) / 5));
+          const label = `${program.name} — ${program.school}: ${formatPercent(offerRate(program))}, ~${formatDecimal(estimate.mean)}/20`;
+          return `<g class="chart-point" data-action="details" data-id="${escapeHtml(program.id)}" tabindex="0" role="button" aria-label="${escapeHtml(label)}"><title>${escapeHtml(label)}</title><circle cx="${cx}" cy="${cy}" r="${radius}" fill="${pathColor(program)}"/><text x="${cx}" y="${cy - radius - 6}" text-anchor="middle">${escapeHtml(program.name.length > 15 ? `${program.name.slice(0, 14)}…` : program.name)}</text></g>`;
+        }).join('');
+        return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeHtml(t('charts.scatterTitle'))}">${grid}${yGrid}<line class="axis-line" x1="${margin.left}" y1="${height - margin.bottom}" x2="${width - margin.right}" y2="${height - margin.bottom}"/><line class="axis-line" x1="${margin.left}" y1="${margin.top}" x2="${margin.left}" y2="${height - margin.bottom}"/><text class="axis-title" x="${margin.left + innerW / 2}" y="${height - 10}" text-anchor="middle">${escapeHtml(t('charts.offerAxis'))}</text><text class="axis-title" transform="translate(15 ${margin.top + innerH / 2}) rotate(-90)" text-anchor="middle">${escapeHtml(t('charts.bacAxis'))}</text>${circles}</svg>`;
+      };
+      const renderBars = programs => {
+        const points = programs.filter(program => estimateBac(program.bacBands)).sort((a, b) => estimateBac(b.bacBands).mean - estimateBac(a.bacBands).mean).slice(0, 7);
+        if (!points.length) return `<div class="chart-empty">${escapeHtml(t('charts.noData'))}</div>`;
+        const width = 540, rowHeight = 42, height = Math.max(260, points.length * rowHeight + 48), left = 168, right = 52, top = 12;
+        const innerW = width - left - right;
+        const rows = points.map((program, index) => {
+          const estimate = estimateBac(program.bacBands);
+          const y = top + index * rowHeight;
+          const barWidth = estimate.mean / 20 * innerW;
+          const label = `${program.name} · ${program.school}`;
+          return `<g class="chart-point" data-action="details" data-id="${escapeHtml(program.id)}" tabindex="0" role="button" aria-label="${escapeHtml(label)}"><title>${escapeHtml(label)}: ~${formatDecimal(estimate.mean)}/20</title><text class="bar-label" x="${left - 10}" y="${y + 17}" text-anchor="end">${escapeHtml(program.name.length > 21 ? `${program.name.slice(0, 20)}…` : program.name)}</text><rect x="${left}" y="${y + 5}" width="${innerW}" height="18" rx="6" fill="#edf1ed"/><rect x="${left}" y="${y + 5}" width="${barWidth}" height="18" rx="6" fill="${pathColor(program)}" opacity=".88"/><text class="bar-value" x="${width - 5}" y="${y + 18}" text-anchor="end">~${formatDecimal(estimate.mean)}</text></g>`;
+        }).join('');
+        const ticks = [0, 5, 10, 15, 20].map(tick => `<text class="axis-text" x="${left + tick / 20 * innerW}" y="${height - 10}" text-anchor="middle">${tick}</text>`).join('');
+        return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeHtml(t('charts.barTitle'))}">${rows}${ticks}</svg>`;
+      };
+      const renderCharts = programs => {
+        $('#scatter-chart').innerHTML = renderScatter(programs);
+        $('#bar-chart').innerHTML = renderBars(programs);
+      };
+      const renderShortlist = () => {
+        const programs = state.shortlist.map(programById).filter(Boolean);
+        const dock = $('#shortlist-dock');
+        dock.hidden = !programs.length || state.view === 'compare';
+        if (!programs.length) return;
+        dock.innerHTML = `<div class="shortlist-copy"><strong>${escapeHtml(t('nav.compare'))} · ${programs.length}/3</strong><div class="shortlist-chips">${programs.map(program => `<span class="shortlist-chip">${escapeHtml(program.name)}</span>`).join('')}</div></div><button class="button button-primary button-small" data-action="view" data-view="compare">${escapeHtml(t('nav.compare'))}</button>`;
+      };
+      const compareRow = (label, render) => `<tr><th scope="row">${escapeHtml(label)}</th>${state.shortlist.map(id => `<td>${render(programById(id))}</td>`).join('')}</tr>`;
+      const renderCompare = () => {
+        state.shortlist = state.shortlist.filter(id => programById(id));
+        const programs = state.shortlist.map(programById);
+        $('#compare-toolbar').hidden = !programs.length;
+        if (!programs.length) {
+          $('#compare-content').innerHTML = `<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 4H4v16h4M16 4h4v16h-4M9 9l6 6m0-6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>${escapeHtml(t('compare.emptyTitle'))}</h3><p>${escapeHtml(t('compare.emptyBody'))}</p><button class="button button-primary" data-action="view" data-view="explore">${escapeHtml(t('compare.emptyCta'))}</button></div>`;
+          return;
+        }
+        const head = `<thead><tr><th scope="col">${escapeHtml(t('compare.program'))}</th>${programs.map(program => `<th scope="col"><span class="compare-program" style="color:${pathColor(program)}">${escapeHtml(program.name)}</span><span class="compare-school">${escapeHtml(program.school)}</span><button class="button button-ghost button-small compare-remove" data-action="toggle-compare" data-id="${escapeHtml(program.id)}" style="color:#fff;padding-left:0">${escapeHtml(t('compare.remove'))}</button></th>`).join('')}</tr></thead>`;
+        const rows = [
+          compareRow(t('compare.path'), program => escapeHtml(t(pathKey(program)))),
+          compareRow(t('compare.location'), program => `${escapeHtml(program.city)}<br><span class="muted">${escapeHtml(program.region)}</span>`),
+          compareRow(t('compare.applicants'), program => formatNumber(program.applicants)),
+          compareRow(t('compare.offers'), program => formatNumber(program.offers)),
+          compareRow(t('compare.enrolled'), program => formatNumber(program.enrolled)),
+          compareRow(t('compare.offerRate'), program => formatPercent(offerRate(program))),
+          compareRow(t('compare.bac'), program => { const estimate = estimateBac(program.bacBands); return estimate ? `~${formatDecimal(estimate.mean)} / 20` : t('common.na'); }),
+          compareRow(t('compare.ranking'), program => `${escapeHtml(rankingText(program))}<br><span class="muted">${escapeHtml(program.ranking?.category || '')}</span>`),
+          compareRow(t('compare.tuition'), program => escapeHtml(tuitionText(program))),
+          compareRow(t('compare.scholarship'), program => formatPercent(program.scholarship === null ? null : program.scholarship / 100)),
+          compareRow(t('compare.women'), program => formatPercent(program.women === null ? null : program.women / 100)),
+          compareRow(t('compare.specialties'), program => escapeHtml(program.specialties.map(specialty).join(', ') || t('common.na'))),
+          compareRow('', program => `<button class="button button-secondary button-small" data-action="details" data-id="${escapeHtml(program.id)}">${escapeHtml(t('compare.details'))}</button>`)
+        ].join('');
+        $('#compare-content').innerHTML = `<div class="panel compare-panel"><table class="compare-table">${head}<tbody>${rows}</tbody></table></div>`;
+      };
+      const sourceName = key => key === 'school' ? t('source.school') : SOURCES[key]?.name || key;
+      const sourceUrl = (key, program) => {
+        if (key === 'school') return program.url;
+        if (key === 'letudiant' && program.track === 'engineering') return 'https://www.letudiant.fr/etudes/ecole-ingenieur/classement-des-ecoles-dingenieurs-notre-methodologie.html';
+        return SOURCES[key]?.url || '';
+      };
+      const renderDetail = program => {
+        const estimate = estimateBac(program.bacBands);
+        const confidence = bacConfidence(program, estimate);
+        const color = pathColor(program);
+        const maxFunnel = Math.max(program.applicants, 1);
+        const funnel = [['detail.applicants', program.applicants], ['detail.offers', program.offers], ['detail.enrolled', program.enrolled]].map(([key, value]) => `<div class="funnel-row"><span>${escapeHtml(t(key))}</span><div class="funnel-track"><div class="funnel-bar" style="width:${value / maxFunnel * 100}%"></div></div><span class="funnel-value">${formatNumber(value)}</span></div>`).join('');
+        const mentionKeys = ['detail.none', 'detail.ab', 'detail.b', 'detail.tb'];
+        const mentions = estimate ? `<div class="mention-stack">${estimate.bands.map((value, index) => `<span style="width:${value / estimate.total * 100}%;background:${MENTION_COLORS[index]}" title="${escapeHtml(t(mentionKeys[index]))}: ${formatNumber(value)}"></span>`).join('')}</div><div class="mention-legend">${estimate.bands.map((value, index) => `<span><i class="mention-dot" style="background:${MENTION_COLORS[index]}"></i>${escapeHtml(t(mentionKeys[index]))} · ${formatNumber(value)}</span>`).join('')}</div><p class="detail-note">${escapeHtml(t('detail.sample', { count: formatNumber(estimate.total) }))} · ${escapeHtml(t('detail.coverage', { value: formatPercent(program.enrolled ? estimate.total / program.enrolled : null) }))}</p><p class="detail-note">${escapeHtml(t('detail.formula', { formula: estimate.bands.map((value, index) => `${value}×${MENTION_SCORES[index]}`).join(' + '), mean: formatDecimal(estimate.mean) }))}</p>` : `<p>${escapeHtml(t('charts.noData'))}</p>`;
+        const outcomes = [
+          ['detail.scholarship', program.scholarship === null ? null : formatPercent(program.scholarship / 100)],
+          ['detail.women', program.women === null ? null : formatPercent(program.women / 100)],
+          [program.track === 'cpge' ? 'detail.integration' : 'detail.employment', program.track === 'cpge' ? (program.outcomes.integration === null ? null : formatPercent(program.outcomes.integration / 100)) : (program.outcomes.employment === null ? null : formatPercent(program.outcomes.employment / 100))],
+          [program.track === 'cpge' ? 'detail.international' : 'detail.salary', program.track === 'cpge' ? (program.outcomes.international === null ? null : formatPercent(program.outcomes.international / 100)) : formatMoney(program.outcomes.salary)]
+        ].map(([key, value]) => `<div class="outcome-item"><strong>${escapeHtml(value ?? t('common.na'))}</strong><span>${escapeHtml(t(key))}</span></div>`).join('');
+        const sourceItems = program.sources.map(key => {
+          const url = safeUrl(sourceUrl(key, program));
+          return `<div class="source-list-item"><span>${escapeHtml(sourceName(key))}</span>${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('source.visit'))} ↗</a>` : `<span class="muted">${escapeHtml(t('common.na'))}</span>`}</div>`;
+        }).join('');
+        const warning = state.data.meta.demo ? t('detail.demoWarning') : t('detail.importedWarning');
+        $('#detail-content').innerHTML = `<div class="detail-hero" style="--accent:${color}"><div class="badges">${badgeHtml(program)}</div><h3>${escapeHtml(program.name)}</h3><p><strong>${escapeHtml(program.school)}</strong><br>${escapeHtml(program.city)} · ${escapeHtml(program.region)} · ${escapeHtml(yearText())}</p><div class="detail-actions">${program.url ? `<a class="button button-primary button-small" href="${escapeHtml(safeUrl(program.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('detail.officialPage'))} ↗</a>` : ''}<button class="button button-secondary button-small" data-action="toggle-compare" data-id="${escapeHtml(program.id)}">${escapeHtml(t(state.shortlist.includes(program.id) ? 'card.compareRemove' : 'card.compareAdd'))}</button></div></div>
+          <div class="detail-stats"><div class="detail-stat"><strong>${formatNumber(program.applicants)}</strong><span>${escapeHtml(t('detail.applicants'))}</span></div><div class="detail-stat"><strong>${formatPercent(offerRate(program))}</strong><span>${escapeHtml(t('detail.offerRate'))}</span></div><div class="detail-stat"><strong>${estimate ? `~${formatDecimal(estimate.mean)}/20` : t('common.na')}</strong><span>${escapeHtml(t('card.bacEstimate'))}</span></div><div class="detail-stat"><strong>${escapeHtml(program.ranking ? `#${formatNumber(program.ranking.value)}` : t('common.na'))}</strong><span>${escapeHtml(t('card.ranking'))}</span></div></div>
+          <div class="detail-grid"><section class="detail-section"><h4>${escapeHtml(t('detail.admissions'))}</h4>${funnel}<p class="detail-note">${escapeHtml(t('detail.yield'))} : <strong>${formatPercent(program.offers ? program.enrolled / program.offers : null)}</strong></p></section><section class="detail-section"><h4>${escapeHtml(t('detail.bac'))}</h4><div class="bac-big"><strong>${estimate ? `~${formatDecimal(estimate.mean)}` : '—'}</strong><span>/ 20 · ${escapeHtml(t(`detail.${confidence}`))}</span></div><p>${escapeHtml(t('detail.bacExplainer'))}</p>${mentions}</section></div>
+          <h4>${escapeHtml(t('detail.outcomes'))}</h4><div class="outcome-grid">${outcomes}</div>
+          <div class="detail-grid"><section class="detail-section"><h4>${escapeHtml(t('detail.curriculum'))}</h4><span class="field-label">${escapeHtml(t('detail.specialties'))}</span><div class="tag-list">${program.specialties.length ? program.specialties.map(value => `<span class="badge badge-success">${escapeHtml(specialty(value))}</span>`).join('') : `<span class="muted">${escapeHtml(t('common.na'))}</span>`}</div><div class="meta-row"><span>${escapeHtml(t('detail.duration'))}</span><strong>${escapeHtml(program.duration ? t('detail.years', { count: formatNumber(program.duration) }) : t('common.na'))}</strong></div><div class="meta-row"><span>${escapeHtml(t('detail.fees'))}</span><strong>${escapeHtml(tuitionText(program))}</strong></div></section><section class="detail-section"><h4>${escapeHtml(t('detail.sources'))}</h4><div class="source-list">${sourceItems}</div><p class="detail-note">${escapeHtml(warning)}</p></section></div>`;
+      };
+      const openDetail = id => {
+        const program = programById(id);
+        if (!program) return;
+        state.detailId = id;
+        renderDetail(program);
+        $('#detail-dialog').showModal();
+      };
+      const renderSources = () => {
+        const sources = [
+          ['source.admissions', 'Parcoursup · SIES', 'source.parcoursupDesc', SOURCES.parcoursup.url],
+          ['source.methodology', 'SIES · 2025', 'source.methodologyDesc', 'https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/attachments/methodologie_opendata_2025pdf'],
+          ['source.cpgeRanking', 'L’Étudiant · CPGE', 'source.cpgeDesc', 'https://www.letudiant.fr/etudes/classes-prepa/classement-des-meilleures-prepas-grandes-ecoles.html'],
+          ['source.engineeringRanking', `L’Étudiant · ${state.lang === 'fr' ? 'Ingénieur' : 'Engineering'}`, 'source.engineeringDesc', 'https://www.letudiant.fr/etudes/ecole-ingenieur/classement-des-ecoles-dingenieurs-notre-methodologie.html'],
+          ['source.accreditation', 'CTI', 'source.ctiDesc', SOURCES.cti.url],
+          ['source.outcomes', 'CDEFI', 'source.cdefiDesc', SOURCES.cdefi.url]
+        ];
+        $('#source-grid').innerHTML = sources.map(([type, name, description, url]) => `<a class="source-card" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"><span class="source-type">${escapeHtml(t(type))}</span><strong>${escapeHtml(name)}</strong><span>${escapeHtml(t(description))}</span><span class="source-link">${escapeHtml(t('source.visit'))} ↗</span></a>`).join('');
+      };
+      const renderView = () => {
+        ['explore', 'compare', 'methodology'].forEach(view => { $(`#${view}-view`).hidden = state.view !== view; });
+        $$('[data-action="view"]').forEach(button => button.classList.toggle('active', button.dataset.view === state.view && button.classList.contains('nav-button')));
+        $('#hero').hidden = state.view !== 'explore';
+        if (state.view === 'compare') renderCompare();
+        if (state.view === 'methodology') renderSources();
+        renderShortlist();
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      };
+      const renderAll = () => {
+        applyStaticTranslations();
+        renderNotice();
+        renderStats();
+        renderFilters();
+        renderPrograms();
+        renderCompare();
+        renderSources();
+        renderView();
+      };
+      const setView = view => {
+        if (!['explore', 'compare', 'methodology'].includes(view)) return;
+        state.view = view;
+        renderView();
+      };
+      const setLanguage = lang => {
+        if (!['fr', 'en'].includes(lang)) return;
+        state.lang = lang;
+        store(STORAGE.lang, lang);
+        renderAll();
+        if (state.detailId && $('#detail-dialog').open) renderDetail(programById(state.detailId));
+      };
+      const toggleCompare = id => {
+        const program = programById(id);
+        if (!program) return;
+        if (state.shortlist.includes(id)) {
+          state.shortlist = state.shortlist.filter(value => value !== id);
+          toast(t('toast.removed', { name: program.name }));
+        } else {
+          if (state.shortlist.length >= 3) { toast(t('toast.limit')); return; }
+          state.shortlist.push(id);
+          toast(t('toast.added', { name: program.name }));
+        }
+        saveShortlist();
+        renderPrograms();
+        renderCompare();
+        renderShortlist();
+        if (state.detailId === id && $('#detail-dialog').open) renderDetail(program);
+      };
+      const resetFilters = () => {
+        state.filters = { search: '', path: 'all', region: 'all', sort: 'name' };
+        renderFilters();
+        renderPrograms();
+      };
+      const downloadJson = (value, filename) => {
+        const blob = new Blob([JSON.stringify(value, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      };
+      const exportView = () => {
+        const programs = filterPrograms(state.data.programs, state.filters, locale());
+        downloadJson({ meta: { ...state.data.meta, exportedPrograms: programs.length }, programs }, 'capsup-view.json');
+        toast(t('toast.exported'));
+      };
+      const applyImportedData = input => {
+        const result = normalizeDataset(input);
+        state.data = result.data;
+        if (!state.data.meta.sourceUrl && state.importTab === 'api') state.data.meta.sourceUrl = safeUrl($('#api-url').value);
+        state.shortlist = [];
+        state.filters = { search: '', path: 'all', region: 'all', sort: 'name' };
+        saveData();
+        saveShortlist();
+        renderAll();
+        $('#import-dialog').close();
+        const skipped = result.skipped ? t('import.skipped', { count: formatNumber(result.skipped) }) : '';
+        toast(t('import.success', { count: formatNumber(state.data.programs.length), skipped }));
+      };
+      const parseJson = value => {
+        try { return JSON.parse(value); } catch { throw new Error('invalidJson'); }
+      };
+      const importFile = async () => {
+        const file = $('#data-file').files[0];
+        if (!file) { setStatus('error', t('import.noFile')); return; }
+        if (file.size > 3 * 1024 * 1024) { setStatus('error', t('import.tooLarge')); return; }
+        try {
+          const input = parseJson(await file.text());
+          applyImportedData(input);
+        } catch (error) {
+          const key = error.message === 'invalidJson' ? 'invalidJson' : error.message === 'no-valid-programs' ? 'noValid' : 'invalidDataset';
+          setStatus('error', t(`import.${key}`));
+        }
+      };
+      const importApi = async () => {
+        const button = $('[data-action="import-api"]');
+        let url;
+        try { url = new URL($('#api-url').value); } catch { setStatus('error', t('import.apiError')); return; }
+        const allowedHosts = ['data.education.gouv.fr', 'data.enseignementsup-recherche.gouv.fr', 'data.esr.gouv.fr', 'www.data.gouv.fr'];
+        if (url.protocol !== 'https:' || !allowedHosts.includes(url.hostname)) { setStatus('error', t('import.apiHost')); return; }
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 20000);
+        button.disabled = true;
+        button.textContent = t('import.loading');
+        setStatus('', '');
+        try {
+          const response = await fetch(url.href, { headers: { Accept: 'application/json' }, credentials: 'omit', signal: controller.signal });
+          if (!response.ok) throw new Error('http');
+          const raw = await response.text();
+          if (raw.length > 8 * 1024 * 1024) throw new Error('large');
+          applyImportedData(parseJson(raw));
+        } catch (error) {
+          setStatus('error', t(error.message === 'invalidJson' ? 'import.invalidJson' : 'import.apiError'));
+        } finally {
+          clearTimeout(timeout);
+          button.disabled = false;
+          button.textContent = t('import.loadApi');
+        }
+      };
+      const openImport = () => {
+        setStatus('', '');
+        $('#data-file').value = '';
+        $('#api-url').value = DEFAULT_API_URL;
+        setImportTab('file');
+        $('#import-dialog').showModal();
+      };
+      const setImportTab = tab => {
+        state.importTab = tab;
+        $$('[data-action="import-tab"]').forEach(button => {
+          const active = button.dataset.tab === tab;
+          button.classList.toggle('active', active);
+          button.setAttribute('aria-selected', String(active));
+        });
+        $('#import-file-panel').hidden = tab !== 'file';
+        $('#import-api-panel').hidden = tab !== 'api';
+        setStatus('', '');
+      };
+      const resetData = () => {
+        if (!window.confirm(t('confirm.reset'))) return;
+        state.data = JSON.parse(JSON.stringify(DEMO_DATA));
+        state.shortlist = [];
+        resetFilters();
+        saveData();
+        saveShortlist();
+        renderAll();
+        toast(t('toast.reset'));
+      };
+      const handleAction = (action, element) => {
+        if (action === 'home') setView('explore');
+        else if (action === 'view') setView(element.dataset.view);
+        else if (action === 'language') setLanguage(element.dataset.lang);
+        else if (action === 'scroll-results') { setView('explore'); $('#results').scrollIntoView({ behavior: 'smooth' }); }
+        else if (action === 'reset-filters') resetFilters();
+        else if (action === 'details') openDetail(element.dataset.id);
+        else if (action === 'toggle-compare') toggleCompare(element.dataset.id);
+        else if (action === 'clear-compare') { state.shortlist = []; saveShortlist(); renderAll(); toast(t('toast.cleared')); }
+        else if (action === 'print') window.print();
+        else if (action === 'export') exportView();
+        else if (action === 'template') { downloadJson(createTemplate(), 'capsup-template.json'); toast(t('toast.template')); }
+        else if (action === 'reset-data') resetData();
+        else if (action === 'open-import') openImport();
+        else if (action === 'close-import') $('#import-dialog').close();
+        else if (action === 'close-detail') $('#detail-dialog').close();
+        else if (action === 'import-tab') setImportTab(element.dataset.tab);
+        else if (action === 'import-file') importFile();
+        else if (action === 'import-api') importApi();
+      };
+      document.addEventListener('click', event => {
+        const element = event.target.closest('[data-action]');
+        if (!element) return;
+        if (element.tagName === 'A' && element.dataset.action === 'home') event.preventDefault();
+        handleAction(element.dataset.action, element);
+      });
+      document.addEventListener('keydown', event => {
+        const element = event.target.closest('.chart-point[data-action]');
+        if (element && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); handleAction(element.dataset.action, element); }
+      });
+      $('#filters').addEventListener('submit', event => event.preventDefault());
+      $('#search').addEventListener('input', event => { state.filters.search = event.target.value; renderPrograms(); });
+      $('#path-filter').addEventListener('change', event => { state.filters.path = event.target.value; renderPrograms(); });
+      $('#region-filter').addEventListener('change', event => { state.filters.region = event.target.value; renderPrograms(); });
+      $('#sort-filter').addEventListener('change', event => { state.filters.sort = event.target.value; renderPrograms(); });
+      ['#detail-dialog', '#import-dialog'].forEach(selector => $(selector).addEventListener('click', event => { if (event.target === $(selector)) $(selector).close(); }));
+      $('#detail-dialog').addEventListener('close', () => { state.detailId = null; });
+      loadInitialState();
+      renderAll();
+      window.CapSup = Object.freeze({ version: '1.0.0', getState: () => JSON.parse(JSON.stringify(state)) });
+    })();
+  </script>
+</body>
+</html>
